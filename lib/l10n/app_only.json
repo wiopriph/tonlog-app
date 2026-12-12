@@ -1,0 +1,27 @@
+{
+  "appUpdateTitle": {
+    "en": "Update the app",
+    "th": "อัปเดตแอป",
+    "ru": "Обновите приложение"
+  },
+  "appUpdateText": {
+    "en": "This version of Tonlog is no longer supported. Install the latest version to continue.",
+    "th": "Tonlog เวอร์ชันนี้ไม่รองรับแล้ว ติดตั้งเวอร์ชันล่าสุดเพื่อใช้งานต่อ",
+    "ru": "Эта версия Tonlog больше не поддерживается. Установите последнюю версию, чтобы продолжить."
+  },
+  "appUpdateButton": {
+    "en": "Update",
+    "th": "อัปเดต",
+    "ru": "Обновить"
+  },
+  "appLoadFailed": {
+    "en": "Could not load the data. Check the connection and try again.",
+    "th": "โหลดข้อมูลไม่ได้ ตรวจสอบการเชื่อมต่อแล้วลองอีกครั้ง",
+    "ru": "Не удалось загрузить данные. Проверьте соединение и попробуйте еще раз."
+  },
+  "appRetry": {
+    "en": "Try again",
+    "th": "ลองอีกครั้ง",
+    "ru": "Повторить"
+  }
+}

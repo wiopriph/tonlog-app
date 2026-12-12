@@ -1,0 +1,167 @@
+#!/usr/bin/env python3
+"""Builds the ARB files of the app from the text export of the web cabinet.
+
+Run from the repository root:
+    python3 tool/import_texts.py [path/to/ui-texts.json]
+
+Sources:
+    ui-texts.json            texts of the web cabinet, three languages (never edited here)
+    lib/l10n/app_only.json   texts that exist only in the app, three languages
+
+Results (never edited by hand):
+    lib/l10n/app_<locale>.arb
+    lib/l10n/text_lookups.dart   lookups by code and plural helpers
+"""
+import json
+import re
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+DEFAULT_EXPORT = ROOT.parent / 'tonlog' / 'docs' / 'mobile' / 'reference' / 'ui-texts.json'
+L10N_DIR = ROOT / 'lib' / 'l10n'
+APP_ONLY = L10N_DIR / 'app_only.json'
+LOCALES = ['en', 'th', 'ru']
+PLURAL_FORMS = 3
+PLACEHOLDER = re.compile(r'\{(\w+)\}')
+# Shared groups whose texts are looked up by a code that comes from data.
+CODE_GROUPS = ['errors', 'equipmentTypes', 'expenseCategories', 'timesheetStatuses', 'pricingMethods']
+DART_KEYWORDS = {'continue', 'default', 'new', 'in', 'is', 'do', 'if', 'else', 'for', 'switch', 'case', 'this', 'true', 'false', 'null', 'void', 'var', 'final', 'const', 'class', 'return', 'with', 'try', 'catch', 'throw', 'while', 'break', 'enum', 'extends', 'super', 'assert', 'finally', 'rethrow'}
+
+
+def camel(words):
+    parts = [part for word in words for part in re.split(r'[^A-Za-z0-9]+', word) if part]
+    head = parts[0][0].lower() + parts[0][1:]
+    return head + ''.join(part[0].upper() + part[1:] for part in parts[1:])
+
+
+def file_prefix(path):
+    stem = path[:-len('.vue')] if path.endswith('.vue') else path
+    segments = stem.split('/')
+    if segments[0] == 'pages':
+        segments = segments[1:]
+        if segments == ['app', 'index']:
+            return ['home']
+        if segments[0] == 'app':
+            segments = segments[1:]
+        return segments
+    if segments[0] == 'components':
+        return segments[1:]
+    if segments[0] == 'layouts':
+        return ['layout'] + segments[1:]
+    return segments
+
+
+def flatten(node, trail=()):
+    for key, value in node.items():
+        if isinstance(value, dict):
+            yield from flatten(value, trail + (key,))
+        else:
+            yield trail + (key,), value
+
+
+def collect(export):
+    """Returns {arb_key: {locale: text}} and the source place of every key."""
+    texts = {}
+    places = {}
+
+    def put(arb_key, locale, text, place):
+        if places.setdefault(arb_key, place) != place:
+            sys.exit(f'Key collision: {arb_key} comes from {places[arb_key]} and {place}')
+        texts.setdefault(arb_key, {})[locale] = text
+
+    for locale in LOCALES:
+        for trail, text in flatten(export['shared'][locale]):
+            put(camel(trail), locale, text, 'shared:' + '.'.join(trail))
+        for path, by_locale in export['files'].items():
+            for trail, text in flatten(by_locale.get(locale, {})):
+                put(camel(file_prefix(path) + list(trail)), locale, text, f'{path}:' + '.'.join(trail))
+    for arb_key, by_locale in json.loads(APP_ONLY.read_text(encoding='utf-8')).items():
+        for locale in LOCALES:
+            put(arb_key, locale, by_locale[locale], 'app_only')
+    return texts, places
+
+
+def split_plurals(texts):
+    """A text with forms 'a | b | c' becomes keys <key>0..2; shorter lists repeat the last form."""
+    plural_keys = []
+    for arb_key in sorted(texts):
+        by_locale = texts[arb_key]
+        if not any(' | ' in text for text in by_locale.values()):
+            continue
+        plural_keys.append(arb_key)
+        for locale, text in by_locale.items():
+            forms = [form.strip() for form in text.split(' | ')]
+            forms += [forms[-1]] * (PLURAL_FORMS - len(forms))
+            for index, form in enumerate(forms[:PLURAL_FORMS]):
+                texts.setdefault(f'{arb_key}{index}', {})[locale] = form
+        del texts[arb_key]
+    return plural_keys
+
+
+def write_arb(texts):
+    for locale in LOCALES:
+        arb = {'@@locale': locale}
+        for arb_key in sorted(texts):
+            by_locale = texts[arb_key]
+            missing = [name for name in LOCALES if name not in by_locale]
+            if missing:
+                sys.exit(f'{arb_key} has no text for: {", ".join(missing)}')
+            if arb_key in DART_KEYWORDS:
+                sys.exit(f'{arb_key} is a Dart keyword and cannot be a key')
+            arb[arb_key] = by_locale[locale]
+            names = sorted({name for text in by_locale.values() for name in PLACEHOLDER.findall(text)})
+            if names and locale == 'en':
+                arb[f'@{arb_key}'] = {'placeholders': {name: {'type': 'String'} for name in names}}
+        target = L10N_DIR / f'app_{locale}.arb'
+        target.write_text(json.dumps(arb, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+
+
+def write_lookups(export, texts, plural_keys):
+    lines = [
+        '// Generated by tool/import_texts.py. Do not edit.',
+        "import '../logic/plural.dart';",
+        "import 'app_localizations.dart';",
+        '',
+    ]
+    for group in CODE_GROUPS:
+        codes = sorted(export['shared']['en'].get(group, {}))
+        name = camel([group, 'text'])
+        lines += [f'String? {name}(AppLocalizations texts, String code) {{', '  switch (code) {']
+        for code in codes:
+            lines += [f"    case '{code}':", f'      return texts.{camel([group, code])};']
+        lines += ['    default:', '      return null;', '  }', '}', '']
+    for arb_key in plural_keys:
+        names = sorted({name for locale in LOCALES for name in PLACEHOLDER.findall(texts[f'{arb_key}0'][locale])})
+        params = ''.join(f', String {name}' for name in names)
+        args = ', '.join(names)
+        lines += [
+            f'String {arb_key}Text(AppLocalizations texts, num choice{params}) {{',
+            '  switch (pluralIndex(texts.localeName, choice)) {',
+            '    case 0:',
+            f'      return texts.{arb_key}0({args});',
+            '    case 1:',
+            f'      return texts.{arb_key}1({args});',
+            '    default:',
+            f'      return texts.{arb_key}2({args});',
+            '  }',
+            '}',
+            '',
+        ]
+    (L10N_DIR / 'text_lookups.dart').write_text('\n'.join(lines), encoding='utf-8')
+
+
+def main():
+    export_path = Path(sys.argv[1]) if len(sys.argv) > 1 else DEFAULT_EXPORT
+    export = json.loads(export_path.read_text(encoding='utf-8'))
+    if export['locales'] != LOCALES:
+        sys.exit(f'Unexpected locales in the export: {export["locales"]}')
+    texts, _places = collect(export)
+    plural_keys = split_plurals(texts)
+    write_arb(texts)
+    write_lookups(export, texts, plural_keys)
+    print(f'{len(texts)} keys per locale from web commit {export["commit"]}, {len(plural_keys)} plural texts')
+
+
+if __name__ == '__main__':
+    main()

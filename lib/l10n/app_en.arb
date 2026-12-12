@@ -1,0 +1,1794 @@
+{
+  "@@locale": "en",
+  "appCardFieldsFill": "Fill in",
+  "appCardFieldsMissing": "{fields}: not set",
+  "@appCardFieldsMissing": {
+    "placeholders": {
+      "fields": {
+        "type": "String"
+      }
+    }
+  },
+  "appDateFieldChoose": "Choose a date",
+  "appDateFieldClear": "Clear the date",
+  "appDateFieldNextDay": "Next day",
+  "appDateFieldPreviousDay": "Previous day",
+  "appDateFieldToday": "Today",
+  "appDateFieldYesterday": "Yesterday",
+  "appLoadFailed": "Could not load the data. Check the connection and try again.",
+  "appPickerClose": "Close",
+  "appPickerCreate": "Add \"{name}\"",
+  "@appPickerCreate": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "appPickerNothingFound": "Nothing found.",
+  "appPickerRecent": "Recent",
+  "appPickerSearchOrCreate": "Find or type a new name",
+  "appRetry": "Try again",
+  "appUpdateButton": "Update",
+  "appUpdateText": "This version of Tonlog is no longer supported. Install the latest version to continue.",
+  "appUpdateTitle": "Update the app",
+  "attachmentsAdd": "Add photo or file",
+  "attachmentsBadType": "Only photos and PDF files can be attached.",
+  "attachmentsCannotRead": "This photo could not be read. Save it as JPEG and try again.",
+  "attachmentsDownload": "Download {name}",
+  "@attachmentsDownload": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "attachmentsHelp": "Up to 10 files: photos or PDF, 10 MB each.",
+  "attachmentsNotUploaded": "Saved, but some files were not uploaded. Add them again here.",
+  "attachmentsRemove": "Remove file",
+  "attachmentsRemoveTitle": "Delete this file?",
+  "attachmentsTitle": "Photos and files",
+  "attachmentsTooLarge": "The file is larger than 10 MB.",
+  "authConfirmBackToLogin": "Back to sign in",
+  "authConfirmConfirming": "Confirming...",
+  "authConfirmFailedText": "It may have expired or been used already. Request a new one.",
+  "authConfirmFailedTitle": "This link did not work",
+  "authLoginForgotPassword": "Forgot password?",
+  "authLoginNoAccount": "No account yet?",
+  "authLoginNotConfirmed": "This email is not confirmed yet. Open the link we sent you, or request a new one.",
+  "authLoginSignIn": "Sign in",
+  "authLoginSignUp": "Create account",
+  "authLoginTitle": "Sign in",
+  "authResetPasswordBackToLogin": "Back to sign in",
+  "authResetPasswordNewPassword": "New password",
+  "authResetPasswordNewPasswordText": "You will use it to sign in next time.",
+  "authResetPasswordNewPasswordTitle": "Choose a password",
+  "authResetPasswordPasswordHint": "At least 8 characters",
+  "authResetPasswordResetText": "Enter your email and we will send you a link to choose a new password.",
+  "authResetPasswordResetTitle": "Reset password",
+  "authResetPasswordSavePassword": "Save password",
+  "authResetPasswordSendLink": "Send link",
+  "authResetPasswordSentText": "If an account exists for {email}, a reset link is on its way.",
+  "@authResetPasswordSentText": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "authResetPasswordSentTitle": "Check your email",
+  "authSignupAgreement": "By creating an account you agree to the {terms} and the {privacy}.",
+  "@authSignupAgreement": {
+    "placeholders": {
+      "privacy": {
+        "type": "String"
+      },
+      "terms": {
+        "type": "String"
+      }
+    }
+  },
+  "authSignupBackToLogin": "Back to sign in",
+  "authSignupCheckEmailText": "We sent a confirmation link to {email}. Open it to finish creating your account.",
+  "@authSignupCheckEmailText": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "authSignupCheckEmailTitle": "Check your email",
+  "authSignupHaveAccount": "Already have an account?",
+  "authSignupPasswordHint": "At least 8 characters",
+  "authSignupPrivacy": "Privacy Policy",
+  "authSignupSignIn": "Sign in",
+  "authSignupSignUp": "Create account",
+  "authSignupTerms": "Terms of Service",
+  "authSignupTitle": "Create account",
+  "chargeFormAmount": "Amount to pay, {currency}",
+  "@chargeFormAmount": {
+    "placeholders": {
+      "currency": {
+        "type": "String"
+      }
+    }
+  },
+  "chargeFormBackToCalculation": "Back to the calculation",
+  "chargeFormBeforeStart": "Earlier than the start of tracking ({date}): this charge will not be counted in debts.",
+  "@chargeFormBeforeStart": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "chargeFormCalculated": "By the work entries: {quantity}, {amount}",
+  "@chargeFormCalculated": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "quantity": {
+        "type": "String"
+      }
+    }
+  },
+  "chargeFormChargeDate": "Date",
+  "chargeFormChargeDateHelp": "From this date the client owes the amount.",
+  "chargeFormChooseMachine": "Choose a machine",
+  "chargeFormDeleteText": "Its work entries become not charged again and the client's debt is recalculated.",
+  "chargeFormDeleteTitle": "Delete this charge?",
+  "chargeFormDescription": "Note",
+  "chargeFormMachine": "Machine",
+  "chargeFormMachineOptional": "Optional for a fixed price.",
+  "chargeFormMethod": "Method",
+  "chargeFormMethodTitle": "How it is charged",
+  "chargeFormNeedsReviewOff": "Use it when the amount or the terms are still being agreed.",
+  "chargeFormNeedsReviewOn": "Saved, but not counted in debts until you clarify it.",
+  "chargeFormNoWork": "This machine has no uncharged work in the period.",
+  "chargeFormPeriodFrom": "Work from",
+  "chargeFormPeriodTo": "Work to",
+  "chargeFormQuantity": "Quantity",
+  "chargeFormRateLabelsDaily": "Per day",
+  "chargeFormRateLabelsFixed": "Rate",
+  "chargeFormRateLabelsHourly": "Per hour",
+  "chargeFormRateLabelsPerTrip": "Per trip",
+  "chargeFormRateLabelsWeekly": "Per week",
+  "chargeFormReason": "Why it differs from the calculation",
+  "chargeFormReasonHelp": "For example: agreed a discount, minimum call-out, downtime at the client's fault.",
+  "chargeFormReviewSkipped": "Entries marked \"To clarify\" are not offered: {count}. Clarify them first.",
+  "@chargeFormReviewSkipped": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "chargeFormWorkTitle": "Work in this charge",
+  "chargeListByHand": "Changed by hand: {reason}",
+  "@chargeListByHand": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "chargesIdOrder": "Order",
+  "chargesIdTitle": "Charge",
+  "chargesIndexAnyClient": "Client",
+  "chargesIndexAnyMachine": "Machine",
+  "chargesIndexChargeWeek": "Charge the week",
+  "chargesIndexClearFilters": "Clear",
+  "chargesIndexEmpty": "No charges in this period.",
+  "chargesIndexNoMachine": "No machine",
+  "chargesIndexNothingFound": "No charges match the filters.",
+  "chargesIndexOrders": "Orders",
+  "chargesIndexReviewAllDates": "Charges to clarify for all dates.",
+  "chargesIndexReviewNote": "To clarify and not counted: {count}",
+  "@chargesIndexReviewNote": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "chargesIndexTitle": "Charges",
+  "chargesIndexTotal": "Charged for the period",
+  "chargesNewAddOrder": "Add an order",
+  "chargesNewChooseOrder": "Choose the order to charge.",
+  "chargesNewOrder": "Order",
+  "chargesNewTitle": "New charge",
+  "chargesWeekAddOrder": "Add an order",
+  "chargesWeekAmount": "Amount, {currency}",
+  "@chargesWeekAmount": {
+    "placeholders": {
+      "currency": {
+        "type": "String"
+      }
+    }
+  },
+  "chargesWeekBackToCalculation": "Back to the calculation",
+  "chargesWeekBeforeStart": "This week is earlier than the start of tracking ({date}): its charges will not be counted in debts.",
+  "@chargesWeekBeforeStart": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "chargesWeekCalculated": "By the work entries: {quantity}, {amount}",
+  "@chargesWeekCalculated": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "quantity": {
+        "type": "String"
+      }
+    }
+  },
+  "chargesWeekCharge": "Charge",
+  "chargesWeekChargeDateText": "charge date {date}",
+  "@chargesWeekChargeDateText": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "chargesWeekChargeSelected": "Charge the chosen",
+  "chargesWeekChargedToast": "Charged: {count}, {amount}",
+  "@chargesWeekChargedToast": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "chargesWeekChooseOrder": "Choose an order",
+  "chargesWeekContractLeft": "still to charge {left}",
+  "@chargesWeekContractLeft": {
+    "placeholders": {
+      "left": {
+        "type": "String"
+      }
+    }
+  },
+  "chargesWeekEmptyText": "All work of this week is charged, or there was no work.",
+  "chargesWeekEmptyTitle": "Nothing to charge",
+  "chargesWeekLooseNoOrders": "There are no active orders yet. Add an order to charge this work.",
+  "chargesWeekLooseText": "Choose an order and the work joins the charges above.",
+  "chargesWeekLooseTitle": "Work without an order",
+  "chargesWeekManualText": "Fixed prices with something left to charge, and work that does not fit the pricing of its machine in the order. Open the charge and set the amount yourself.",
+  "chargesWeekManualTitle": "Charged by hand",
+  "chargesWeekNoRate": "No rate is set yet: type the rate here.",
+  "chargesWeekOpenReview": "Open the work week",
+  "chargesWeekProposalsTitle": "Ready to charge",
+  "chargesWeekQuantity": "Quantity",
+  "chargesWeekRate": "Rate",
+  "chargesWeekReason": "Why it differs from the calculation",
+  "chargesWeekReviewSkipped": "Entries marked \"To clarify\" are not offered: {count}",
+  "@chargesWeekReviewSkipped": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "chargesWeekSelectedTotal": "Chosen: {count}",
+  "@chargesWeekSelectedTotal": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "chargesWeekTitle": "Charge the week",
+  "commonAdd": "Add",
+  "commonAll": "All",
+  "commonArchive": "Archive",
+  "commonBack": "Back",
+  "commonCancel": "Cancel",
+  "commonDelete": "Delete",
+  "commonEdit": "Edit",
+  "commonEmail": "Email",
+  "commonName": "Your name",
+  "commonNeedsReview": "To clarify",
+  "commonOr": "or",
+  "commonPassword": "Password",
+  "commonRestore": "Restore",
+  "commonSave": "Save",
+  "commonSaved": "Saved",
+  "commonSearch": "Search",
+  "commonSignOut": "Sign out",
+  "companyFieldsCurrency": "Currency",
+  "companyFieldsName": "Company name",
+  "companyFieldsTimeZone": "Time zone",
+  "contactFormContactName": "Contact",
+  "contactFormName": "Name",
+  "contactFormNameHelp": "client, shop, workshop",
+  "contactFormNotes": "Notes",
+  "contactFormOpeningHelp": "What was owed on the day you started keeping the books here. Leave empty if nothing. A negative number is an advance.",
+  "contactFormOpeningNote": "For what",
+  "contactFormOpeningPayable": "We owed",
+  "contactFormOpeningReceivable": "Owed us",
+  "contactFormOpeningTitle": "Old debts at the start of tracking",
+  "contactFormPhone": "Phone",
+  "contactsIdAdvanceFromContact": "Advance from the contact",
+  "contactsIdArchiveHelp": "An archived contact is not offered in new entries. Its history stays.",
+  "contactsIdArchivedText": "Not offered in new entries. The history still shows it.",
+  "contactsIdArchivedTitle": "Archived on {date}",
+  "@contactsIdArchivedTitle": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "contactsIdChargesTitle": "Charges",
+  "contactsIdContactName": "Contact",
+  "contactsIdEditTitle": "Edit contact",
+  "contactsIdNetOurs": "Net, in our favour",
+  "contactsIdNetTheirs": "Net, in their favour",
+  "contactsIdNetZero": "Net",
+  "contactsIdNoOrders": "No orders for this contact yet.",
+  "contactsIdNoPayments": "No payments with this contact yet.",
+  "contactsIdNoPurchases": "No purchases from this contact yet.",
+  "contactsIdNotes": "Notes",
+  "contactsIdOldDebts": "Old debts",
+  "contactsIdOldOwesUs": "owed us {amount}",
+  "@contactsIdOldOwesUs": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "contactsIdOldWeOwe": "we owed {amount}",
+  "@contactsIdOldWeOwe": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "contactsIdOrderAdvance": "advance",
+  "contactsIdOrderOwes": "owes",
+  "contactsIdOrdersTitle": "Orders",
+  "contactsIdOurAdvance": "Our advance",
+  "contactsIdOwesUs": "Owes us",
+  "contactsIdPayableParts": "At the start {opening}, bought {purchased}, paid {paid}",
+  "@contactsIdPayableParts": {
+    "placeholders": {
+      "opening": {
+        "type": "String"
+      },
+      "paid": {
+        "type": "String"
+      },
+      "purchased": {
+        "type": "String"
+      }
+    }
+  },
+  "contactsIdPaymentsTitle": "Payments",
+  "contactsIdPhone": "Phone",
+  "contactsIdPurchases": "Purchases",
+  "contactsIdPurchasesTotal": "Bought in total: {amount}",
+  "@contactsIdPurchasesTotal": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "contactsIdReceivableParts": "At the start {opening}, charged {charged}, received {received}",
+  "@contactsIdReceivableParts": {
+    "placeholders": {
+      "charged": {
+        "type": "String"
+      },
+      "opening": {
+        "type": "String"
+      },
+      "received": {
+        "type": "String"
+      }
+    }
+  },
+  "contactsIdRecentOnly": "The latest {count} are shown.",
+  "@contactsIdRecentOnly": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "contactsIdTitle": "Contact",
+  "contactsIdWeOwe": "We owe",
+  "contactsIndexClients": "Clients",
+  "contactsIndexEmptyText": "Clients, shops, workshops and machine owners live in one list. You can also add a contact right in the expense form.",
+  "contactsIndexEmptyTitle": "No contacts yet",
+  "contactsIndexNothingFound": "Nothing found.",
+  "contactsIndexSearchPlaceholder": "Name or phone",
+  "contactsIndexShowActive": "Show active",
+  "contactsIndexShowArchived": "Show archived ({count})",
+  "@contactsIndexShowArchived": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "contactsIndexSuppliers": "We buy from",
+  "contactsIndexTitle": "Contacts",
+  "contactsNewTitle": "New contact",
+  "dashboardAddMenuClose": "Close",
+  "dashboardAddMenuExpense": "Expense",
+  "dashboardAddMenuPayment": "Payment",
+  "dashboardAddMenuReceipt": "Photograph receipt",
+  "dashboardAddMenuTitle": "What to add",
+  "dashboardAddMenuWork": "Work",
+  "dashboardMachinesArchived": "In archive",
+  "dashboardMachinesChargedShared": "Charged without a machine",
+  "dashboardMachinesChargedSharedHelp": "Fixed prices, delivery and extras with no machine named.",
+  "dashboardMachinesColumnsCharged": "Charged",
+  "dashboardMachinesColumnsExpenses": "Expenses",
+  "dashboardMachinesColumnsMinutes": "Hours",
+  "dashboardMachinesColumnsName": "Machine",
+  "dashboardMachinesColumnsPerDay": "Expenses per day of work",
+  "dashboardMachinesColumnsResult": "Result",
+  "dashboardMachinesColumnsTrips": "Trips",
+  "dashboardMachinesColumnsWorkDays": "Days with work",
+  "dashboardMachinesCompany": "Company",
+  "dashboardMachinesCompanyFormula": "Machines {machines} + without a machine {charged} - shared {shared}",
+  "@dashboardMachinesCompanyFormula": {
+    "placeholders": {
+      "charged": {
+        "type": "String"
+      },
+      "machines": {
+        "type": "String"
+      },
+      "shared": {
+        "type": "String"
+      }
+    }
+  },
+  "dashboardMachinesCompanyResult": "Company result",
+  "dashboardMachinesExternal": "Hired",
+  "dashboardMachinesFuelPart": "fuel {amount}",
+  "@dashboardMachinesFuelPart": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "dashboardMachinesHours": "hours: {amount}",
+  "@dashboardMachinesHours": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "dashboardMachinesMoneyLine": "charged {charged} · expenses {expenses}",
+  "@dashboardMachinesMoneyLine": {
+    "placeholders": {
+      "charged": {
+        "type": "String"
+      },
+      "expenses": {
+        "type": "String"
+      }
+    }
+  },
+  "dashboardMachinesRepairsPart": "repairs {amount}",
+  "@dashboardMachinesRepairsPart": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "dashboardMachinesSharedExpenses": "Shared expenses",
+  "dashboardMachinesSharedPurchases": "no machine {amount}",
+  "@dashboardMachinesSharedPurchases": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "dashboardMachinesSharedSalary": "salary {amount}",
+  "@dashboardMachinesSharedSalary": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "dashboardMachinesSortBy": "Sort by",
+  "dashboardMachinesTrips": "trips: {count}",
+  "@dashboardMachinesTrips": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "dashboardMachinesWorkDays": "Days with work: {count}",
+  "@dashboardMachinesWorkDays": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "dashboardTasksCashMissing": "Set the money at the start",
+  "dashboardTasksReviewCharges": "Charges to clarify",
+  "dashboardTasksReviewExpenses": "Expenses to clarify",
+  "dashboardTasksReviewPayments": "Payments to clarify",
+  "dashboardTasksReviewWork": "Work to clarify",
+  "dashboardTasksStartMissing": "Set the start date and the money at the start",
+  "dashboardTasksTimesheet": "Timesheet days not confirmed",
+  "dashboardTasksTitle": "To check",
+  "dashboardTasksWorkNotCharged": "Work not charged to a client",
+  "debtsHelp": "A debt is what was bought, charged or earned minus what was paid. The lists are never set off against each other.",
+  "debtsOnDate": "At the end of {date}",
+  "@debtsOnDate": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "debtsPayableAdvance": "Our advance",
+  "debtsPayableAdvances": "Our advances not used yet: {amount}",
+  "@debtsPayableAdvances": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "debtsPayableEmpty": "The company owes nobody.",
+  "debtsPayableTitle": "We owe",
+  "debtsReceivableAdvance": "Advance from the contact",
+  "debtsReceivableAdvances": "Advances received and not worked off yet: {amount}",
+  "@debtsReceivableAdvances": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "debtsReceivableEmpty": "Nobody owes the company.",
+  "debtsReceivableTitle": "They owe us",
+  "debtsShowToday": "Show today",
+  "debtsStaffAdvance": "Advance to the employee",
+  "debtsStaffAdvances": "Advances to employees not worked off yet: {amount}",
+  "@debtsStaffAdvances": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "debtsStaffEmpty": "No salary debt to employees.",
+  "debtsStaffTitle": "We owe employees",
+  "debtsTitle": "Debts",
+  "employeeFormDailyRate": "Rate",
+  "employeeFormDailyRateHelp": "A new rate applies to days that are not confirmed yet. Confirmed days keep the amount they were confirmed with.",
+  "employeeFormName": "Name",
+  "employeeFormNotes": "Notes",
+  "employeeFormOpeningBalance": "We owed",
+  "employeeFormOpeningHelp": "What the company owed this employee on the day you started keeping the books here. Leave empty if nothing. A negative number is an advance.",
+  "employeeFormOpeningNote": "For what",
+  "employeeFormOpeningTitle": "Old debt at the start of tracking",
+  "employeeFormPerDay": "{currency} per day",
+  "@employeeFormPerDay": {
+    "placeholders": {
+      "currency": {
+        "type": "String"
+      }
+    }
+  },
+  "employeeFormPhone": "Phone",
+  "employeesIdAdvance": "Advance to the employee",
+  "employeesIdArchiveHelp": "An archived employee is not offered in the timesheet. The history and the debt stay.",
+  "employeesIdArchivedText": "Not offered in the timesheet. The history and the debt stay.",
+  "employeesIdArchivedTitle": "Archived on {date}",
+  "@employeesIdArchivedTitle": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "employeesIdBalanceParts": "At the start {opening}, earned {accrued}, paid {paid}",
+  "@employeesIdBalanceParts": {
+    "placeholders": {
+      "accrued": {
+        "type": "String"
+      },
+      "opening": {
+        "type": "String"
+      },
+      "paid": {
+        "type": "String"
+      }
+    }
+  },
+  "employeesIdBonus": "bonus {amount}",
+  "@employeesIdBonus": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "employeesIdDailyRate": "Rate",
+  "employeesIdDaysTitle": "Days in {month}",
+  "@employeesIdDaysTitle": {
+    "placeholders": {
+      "month": {
+        "type": "String"
+      }
+    }
+  },
+  "employeesIdEditTitle": "Edit employee",
+  "employeesIdMonthPay": "Confirmed salary for the month: {amount}",
+  "@employeesIdMonthPay": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "employeesIdNoDays": "No days marked this month yet.",
+  "employeesIdNoPayments": "No payments to this employee yet.",
+  "employeesIdNotConfirmed": "Not confirmed",
+  "employeesIdNotes": "Notes",
+  "employeesIdOpeningBalance": "Old debt",
+  "employeesIdPay": "Pay",
+  "employeesIdPaymentsTitle": "Payments",
+  "employeesIdPerDay": "{amount} per day",
+  "@employeesIdPerDay": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "employeesIdPhone": "Phone",
+  "employeesIdRecentOnly": "The latest {count} are shown.",
+  "@employeesIdRecentOnly": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "employeesIdTimesheet": "Timesheet",
+  "employeesIdTitle": "Employee",
+  "employeesIdWeOwe": "We owe",
+  "employeesIndexEmptyText": "Add each worker with a daily rate. Employees do not sign in to Tonlog: you keep their timesheet.",
+  "employeesIndexEmptyTitle": "No employees yet",
+  "employeesIndexNoRate": "Rate not set",
+  "employeesIndexNothingFound": "Nothing found.",
+  "employeesIndexPerDay": "{amount} per day",
+  "@employeesIndexPerDay": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "employeesIndexShowActive": "Show active",
+  "employeesIndexShowArchived": "Show archived ({count})",
+  "@employeesIndexShowArchived": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "employeesIndexTitle": "Employees",
+  "employeesIndexToTimesheet": "Timesheet",
+  "employeesNewTitle": "New employee",
+  "equipmentCostsExpenses": "Expenses",
+  "equipmentCostsFuelPart": "Of that, fuel",
+  "equipmentCostsNoRepairs": "No repairs recorded.",
+  "equipmentCostsPerWorkDay": "Per day of work",
+  "equipmentCostsRepairs": "Repairs",
+  "equipmentCostsRepairsPart": "Of that, repairs",
+  "equipmentCostsShowExpenses": "Show these expenses",
+  "equipmentCostsTitle": "Costs",
+  "equipmentCostsWorkDays": "Days with work: {count}",
+  "@equipmentCostsWorkDays": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "equipmentFormAliasesAdd": "add",
+  "equipmentFormAliasesHelp": "Other names, for search",
+  "equipmentFormBrand": "Brand",
+  "equipmentFormIsExternal": "Hired from someone else",
+  "equipmentFormIsExternalHelp": "Not your own machine.",
+  "equipmentFormModel": "Model",
+  "equipmentFormName": "Name",
+  "equipmentFormNameHelp": "what the team calls it",
+  "equipmentFormNotes": "Notes",
+  "equipmentFormPassport": "Machine papers, optional",
+  "equipmentFormPlateNumber": "Plate number",
+  "equipmentFormType": "Type",
+  "equipmentIdAliases": "Other names",
+  "equipmentIdArchiveHelp": "An archived machine is not offered for new entries. Its history stays.",
+  "equipmentIdArchivedText": "Not offered for new entries. The history and reports still show it.",
+  "equipmentIdArchivedTitle": "Archived on {date}",
+  "@equipmentIdArchivedTitle": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "equipmentIdArchivedToast": "Machine archived",
+  "equipmentIdBrand": "Brand",
+  "equipmentIdEditTitle": "Edit machine",
+  "equipmentIdExternal": "hired",
+  "equipmentIdModel": "Model",
+  "equipmentIdNoWork": "No work entered yet.",
+  "equipmentIdNotes": "Notes",
+  "equipmentIdPlateNumber": "Plate number",
+  "equipmentIdRecentWork": "Recent work",
+  "equipmentIdRestoredToast": "Machine restored",
+  "equipmentIdTitle": "Machine",
+  "equipmentIdType": "Type",
+  "equipmentIndexEmptyText": "Add each machine with the nickname your team uses. Then you can enter its work.",
+  "equipmentIndexEmptyTitle": "No machines yet",
+  "equipmentIndexExternal": "hired",
+  "equipmentIndexNothingFound": "Nothing found.",
+  "equipmentIndexSearchPlaceholder": "Name or other name",
+  "equipmentIndexShowActive": "Show active",
+  "equipmentIndexShowArchived": "Show archived ({count})",
+  "@equipmentIndexShowArchived": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "equipmentIndexTitle": "Machines",
+  "equipmentNewTitle": "New machine",
+  "equipmentTypesCrane": "Crane",
+  "equipmentTypesExcavator": "Excavator",
+  "equipmentTypesOther": "Other",
+  "equipmentTypesTractor": "Tractor",
+  "equipmentTypesTruck": "Truck",
+  "errorsAlreadyHasCompany": "You already have a company.",
+  "errorsAlreadyMember": "This user is already a member.",
+  "errorsCannotInviteSelf": "This is your own email.",
+  "errorsChargeAmountRequired": "Enter an amount greater than zero.",
+  "errorsChargeEquipmentRequired": "Choose a machine for this charge.",
+  "errorsChargeNotFound": "Charge not found.",
+  "errorsChargeQuantityRequired": "Enter a quantity greater than zero.",
+  "errorsChargeRateRequired": "Enter the rate.",
+  "errorsChargeReasonRequired": "The quantity or the amount differs from the calculation. Add the reason.",
+  "errorsContactExists": "A contact with this name already exists.",
+  "errorsContactNotFound": "Contact not found.",
+  "errorsContactRequiredForUnpaid": "Choose who you owe: an unpaid expense needs a contact.",
+  "errorsCurrencyLocked": "The currency cannot be changed once amounts are recorded.",
+  "errorsDailyRateRequired": "Set the daily rate of the employee first.",
+  "errorsDateInFuture": "The date cannot be later than today.",
+  "errorsDayMinutesExceeded": "This machine would have more than 24 hours on this day.",
+  "errorsEmailNotConfirmed": "Confirm your email first.",
+  "errorsEmployeeExists": "An employee with this name already exists.",
+  "errorsEmployeeNotFound": "Employee not found.",
+  "errorsEquipmentNotFound": "Machine not found.",
+  "errorsExpenseAlreadyPaid": "This expense is already marked as paid at once.",
+  "errorsExpenseAmountRequired": "Enter the amount, or mark the expense to clarify.",
+  "errorsExpenseHasPayments": "This expense has payments. Remove or unlink them first.",
+  "errorsExpenseNotFound": "Expense not found.",
+  "errorsFuelLitersRequired": "Enter the liters, or mark the expense to clarify.",
+  "errorsIncompleteWorkEntry": "Fill in the time or trips, or mark the entry to clarify.",
+  "errorsIntervalsOverlap": "The time intervals overlap.",
+  "errorsInvalidAliases": "Too many other names, or one of them is too long.",
+  "errorsInvalidAttachment": "The file could not be attached.",
+  "errorsInvalidCharge": "The charge could not be saved. Check the fields.",
+  "errorsInvalidChargePeriod": "The period must end on or after the day it starts.",
+  "errorsInvalidCredentials": "Wrong email or password.",
+  "errorsInvalidEmail": "Enter a valid email.",
+  "errorsInvalidIntervals": "Check the times: each start must be earlier than its end.",
+  "errorsInvalidOrderDates": "The end date cannot be earlier than the start date.",
+  "errorsInvalidOrderRates": "Check the rates by machine: each machine can be listed once.",
+  "errorsInvalidRepairDates": "The end date cannot be earlier than the start date.",
+  "errorsInvalidTimeZone": "Choose a time zone from the list.",
+  "errorsInvalidWeek": "The week must start on Monday.",
+  "errorsInvalidWorkEntry": "This entry cannot be saved. Check the fields.",
+  "errorsInviteFailed": "The invitation could not be sent. Please try again.",
+  "errorsMemberNotFound": "Member not found.",
+  "errorsNotAuthenticated": "Please sign in again.",
+  "errorsNotOwner": "Only the owner can do this.",
+  "errorsOrderInUse": "This order has charges or payments. Mark it completed instead.",
+  "errorsOrderNotFound": "Order not found.",
+  "errorsOtpExpired": "This link has expired.",
+  "errorsOverEmailSendRateLimit": "Too many emails. Please try again later.",
+  "errorsOverRequestRateLimit": "Too many attempts. Please try again later.",
+  "errorsPaymentBeforeStart": "The payment is earlier than the start of tracking.",
+  "errorsPaymentExpenseMismatch": "A payment for a purchase must go to the contact of that purchase.",
+  "errorsPaymentNotFound": "Payment not found.",
+  "errorsPaymentOrderMismatch": "An order can only be named in money received from its own client.",
+  "errorsPaymentPartyRequired": "Choose who the payment is from or to.",
+  "errorsProviderDisabled": "Google sign-in is not available yet.",
+  "errorsRepairNotFound": "Repair not found.",
+  "errorsSamePassword": "The new password must differ from the old one.",
+  "errorsStartAfterPayments": "There are payments earlier than this date. Delete them or choose an earlier date.",
+  "errorsStartDateRequired": "Choose the start date first.",
+  "errorsTimesheetAmountRequired": "Enter the amount for this day.",
+  "errorsTimesheetNoteRequired": "Add a note that explains the amount.",
+  "errorsTooManyAttachments": "No more than 10 files.",
+  "errorsUnknown": "Something went wrong. Please try again.",
+  "errorsUserHasCompany": "This user already has a company.",
+  "errorsWeakPassword": "This password is too weak.",
+  "errorsWorkDateInFuture": "The date cannot be later than today.",
+  "errorsWorkEntryCharged": "This work is already in a charge. Take it out of the charge first.",
+  "errorsWorkEntryNotChargeable": "Some work entries can no longer be charged here. Reload the page and check the list.",
+  "expenseCategoriesDisposal": "Dump and disposal",
+  "expenseCategoriesFuel": "Fuel",
+  "expenseCategoriesHiredEquipment": "Hired machines",
+  "expenseCategoriesMaintenance": "Maintenance",
+  "expenseCategoriesOther": "Other",
+  "expenseCategoriesParts": "Parts",
+  "expenseCategoriesRepairService": "Repair services",
+  "expenseCategoriesTransport": "Delivery and transport",
+  "expenseFormAmount": "Amount, {currency}",
+  "@expenseFormAmount": {
+    "placeholders": {
+      "currency": {
+        "type": "String"
+      }
+    }
+  },
+  "expenseFormCategory": "Category",
+  "expenseFormChooseCategory": "Choose",
+  "expenseFormContact": "Shop",
+  "expenseFormDate": "Date",
+  "expenseFormDeleteText": "The expense, its photos and its payment will be removed. This cannot be undone.",
+  "expenseFormDeleteTitle": "Delete this expense?",
+  "expenseFormDescription": "Bought",
+  "expenseFormDescriptionHelp": "For example: hydraulic hose PC 70.",
+  "expenseFormLiters": "Liters",
+  "expenseFormMachine": "Machine",
+  "expenseFormNeedsReviewOff": "Use it when the amount, the date or the machine is unclear.",
+  "expenseFormNeedsReviewOn": "Saved, but not counted in totals until you clarify it.",
+  "expenseFormNoContact": "Not set",
+  "expenseFormNoMachine": "Shared expense",
+  "expenseFormNoRepair": "No repair",
+  "expenseFormNotes": "Notes",
+  "expenseFormOrder": "Order",
+  "expenseFormPaidNow": "Paid at once",
+  "expenseFormPaidNowOff": "Not paid yet: the company owes this amount to the contact.",
+  "expenseFormPaidNowOn": "The money has already left the company.",
+  "expenseFormPricePerLiter": "{price} per liter",
+  "@expenseFormPricePerLiter": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "expenseFormRepair": "Repair",
+  "expenseFormSaveAndAdd": "Save and add",
+  "expenseFormSourceText": "Original message",
+  "expenseFormSourceTextHelp": "Paste the message as it is.",
+  "expenseListHasFiles": "Has photos or files",
+  "expenseListLeft": "left {amount}",
+  "@expenseListLeft": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "expenseListPaid": "Paid later",
+  "expenseListUnpaid": "Not paid",
+  "expensesIdDeletedToast": "Expense deleted",
+  "expensesIdLeftToPay": "Left to pay {amount}",
+  "@expensesIdLeftToPay": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "expensesIdPaid": "Paid {paid} of {total}",
+  "@expensesIdPaid": {
+    "placeholders": {
+      "paid": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "expensesIdPaidInFull": "Paid in full",
+  "expensesIdPay": "Pay",
+  "expensesIdTitle": "Expense",
+  "expensesIndexAnyCategory": "Category",
+  "expensesIndexAnyContact": "Contact",
+  "expensesIndexAnyMachine": "Machine",
+  "expensesIndexAnyRepair": "Repair",
+  "expensesIndexClearFilters": "Clear",
+  "expensesIndexEmpty": "No expenses in this period.",
+  "expensesIndexNothingFound": "Nothing found with these filters.",
+  "expensesIndexPhotographReceipt": "Photograph receipt",
+  "expensesIndexRepairs": "Repairs",
+  "expensesIndexReviewAllDates": "Expenses to clarify for all dates. They are not counted in totals.",
+  "expensesIndexReviewNote": "Not counted, to clarify: {count}",
+  "@expensesIndexReviewNote": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "expensesIndexSharedOnly": "No machine (shared)",
+  "expensesIndexSummary": "Total for the period",
+  "expensesIndexSummaryFuel": "Total for the period · fuel {liters}",
+  "@expensesIndexSummaryFuel": {
+    "placeholders": {
+      "liters": {
+        "type": "String"
+      }
+    }
+  },
+  "expensesIndexTitle": "Expenses",
+  "expensesIndexUnpaidOnly": "Not paid",
+  "expensesNewTitle": "New expense",
+  "googleButtonLabel": "Continue with Google",
+  "homeAddMachine": "Add machine",
+  "homeAdvancesPayable": "Our advances not used yet: {amount}",
+  "@homeAdvancesPayable": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "homeAdvancesReceivable": "Advances received and not worked off yet: {amount}",
+  "@homeAdvancesReceivable": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "homeAdvancesStaff": "Advances to employees not worked off yet: {amount}",
+  "@homeAdvancesStaff": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "homeBeforeStart": "Money and debts are counted from {date}.",
+  "@homeBeforeStart": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "homeCharged": "Charged to clients",
+  "homeDebtsPayable": "We owe",
+  "homeDebtsReceivable": "They owe us",
+  "homeDebtsStaff": "We owe employees",
+  "homeFuelBought": "Fuel bought: {liters}",
+  "@homeFuelBought": {
+    "placeholders": {
+      "liters": {
+        "type": "String"
+      }
+    }
+  },
+  "homeMachines": "Machines in the period",
+  "homeMachinesHelp": "A day without work is a day of downtime. Tap a machine to see its records.",
+  "homeMoneyFlow": "In the period: received {received}, paid {paid}",
+  "@homeMoneyFlow": {
+    "placeholders": {
+      "paid": {
+        "type": "String"
+      },
+      "received": {
+        "type": "String"
+      }
+    }
+  },
+  "homeMoneyNotSet": "Not set",
+  "homeMoneyOn": "Company money on {date}",
+  "@homeMoneyOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "homeMoneyToday": "Company money today",
+  "homePurchases": "Purchases and bills",
+  "homeResultHelp": "Taxes, wear of the machines and buying machines are not in the result.",
+  "homeResultTitle": "Result for the period",
+  "homeSalary": "Salary",
+  "homeSalaryHelp": "Confirmed days of the timesheet.",
+  "homeStartText": "Add each machine with the nickname your team uses. Then enter its work and expenses, and this page will show the totals.",
+  "homeStartTitle": "Start with your machines",
+  "homeTitle": "Home",
+  "layoutAppExpenses": "Expenses",
+  "layoutAppHome": "Home",
+  "layoutAppMoney": "Money",
+  "layoutAppMore": "More",
+  "layoutAppWork": "Work",
+  "membersAddedToast": "{email} now has access",
+  "@membersAddedToast": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "membersInvite": "Invite",
+  "membersInviteText": "They will see and edit everything in the company except settings and members.",
+  "membersInviteTitle": "Invite a partner",
+  "membersInvitedToast": "Invitation sent to {email}",
+  "@membersInvitedToast": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "membersResend": "Send again",
+  "membersRevoke": "Revoke access",
+  "membersRevokeText": "{name} will no longer see or change anything in this company.",
+  "@membersRevokeText": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "membersRevokeTitle": "Revoke access?",
+  "membersRevokedToast": "Access revoked",
+  "membersRoleManager": "Manager",
+  "membersRoleOwner": "Owner",
+  "membersSince": "since {date}",
+  "@membersSince": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "membersStatusInvited": "Invited",
+  "membersStatusRevoked": "Access revoked",
+  "membersTitle": "Members",
+  "membersYou": "you",
+  "menuChargeWeek": "Charge the week",
+  "menuCharges": "Charges",
+  "menuContacts": "Contacts",
+  "menuDebts": "Debts",
+  "menuEmployees": "Employees",
+  "menuEquipment": "Machines",
+  "menuGuide": "Guide",
+  "menuMembers": "Members",
+  "menuOrders": "Orders",
+  "menuPayroll": "Timesheet and salary",
+  "menuSettings": "Settings",
+  "moneyIdAutoText": "This payment was created by an expense marked \"paid at once\". Change the amount, the date or the contact in the expense.",
+  "moneyIdDeletedToast": "Payment deleted",
+  "moneyIdOpenExpense": "Open the expense",
+  "moneyIdTitle": "Payment",
+  "moneyIndexAnyContact": "Contact",
+  "moneyIndexAnyDirection": "All payments",
+  "moneyIndexAtStart": "At the start",
+  "moneyIndexChange": "Change",
+  "moneyIndexClearFilters": "Clear",
+  "moneyIndexDebts": "Debts",
+  "moneyIndexEmpty": "No payments in this period.",
+  "moneyIndexListed": "In the list: received {received}, paid {paid}",
+  "@moneyIndexListed": {
+    "placeholders": {
+      "paid": {
+        "type": "String"
+      },
+      "received": {
+        "type": "String"
+      }
+    }
+  },
+  "moneyIndexNotSet": "Not set",
+  "moneyIndexNotSetManager": "The owner has not entered the opening amount yet. Until then only the movement is shown.",
+  "moneyIndexNotSetOwner": "Enter the start date and the money the company had that morning. Until then only the movement is shown.",
+  "moneyIndexNothingFound": "Nothing found with these filters.",
+  "moneyIndexOpenSettings": "Open settings",
+  "moneyIndexPaid": "Paid",
+  "moneyIndexReceived": "Received",
+  "moneyIndexReviewAllDates": "Payments to clarify for all dates. They are not counted in money and debts.",
+  "moneyIndexSince": "Counted from {date}",
+  "@moneyIndexSince": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "moneyIndexTitle": "Money",
+  "moneyIndexToday": "Company money today",
+  "moneyNewTitle": "New payment",
+  "moreTitle": "More",
+  "orderFormAddRate": "Add a machine",
+  "orderFormChooseClient": "Choose a client",
+  "orderFormChooseMachine": "Choose a machine",
+  "orderFormClient": "Client",
+  "orderFormContractAmount": "Total",
+  "orderFormDeleteText": "Its work entries stay and lose the order, its files are deleted. An order with charges or payments cannot be deleted: mark it completed.",
+  "orderFormDeleteTitle": "Delete this order?",
+  "orderFormEndsOn": "End",
+  "orderFormMachine": "Machine",
+  "orderFormMethod": "Pricing",
+  "orderFormMethodHelpDaily": "Every date with work counts as one day.",
+  "orderFormMethodHelpFixed": "The total is agreed in advance. You charge it by hand, in one piece or in parts.",
+  "orderFormMethodHelpHourly": "The working minutes of a day are added up and rounded up once, then multiplied by the rate.",
+  "orderFormMethodHelpPerTrip": "The trips entered for the machine are multiplied by the rate.",
+  "orderFormMethodHelpWeekly": "A week is six working days: each date with work is one sixth of the weekly rate.",
+  "orderFormNoRounding": "No rounding",
+  "orderFormNotSet": "not set",
+  "orderFormPlace": "Place",
+  "orderFormRate": "Rate",
+  "orderFormRatesHelp": "For when machines of one order are paid differently: an excavator by the hour, a truck by the trip. A machine that is not listed is charged by the pricing of the order.",
+  "orderFormRatesTitle": "Rates by machine",
+  "orderFormRemoveRate": "Remove the rate",
+  "orderFormRounding": "Rounding",
+  "orderFormRoundingTitle": "Round a day up to",
+  "orderFormStartsOn": "Start",
+  "orderFormTerms": "What was agreed",
+  "orderFormTermsHelp": "Delivery, dumping, the minimum call-out, what happens if a machine breaks down.",
+  "orderFormTitle": "Name",
+  "orderFormTitleHelp": "by client and place",
+  "ordersCharged": "Charged",
+  "ordersCompleted": "Completed",
+  "ordersIdAdvance": "Advance from the client",
+  "ordersIdBalanceParts": "Charged {charged}, received {received}",
+  "@ordersIdBalanceParts": {
+    "placeholders": {
+      "charged": {
+        "type": "String"
+      },
+      "received": {
+        "type": "String"
+      }
+    }
+  },
+  "ordersIdCharge": "Charge",
+  "ordersIdChargesTitle": "Charges",
+  "ordersIdClient": "Client",
+  "ordersIdComplete": "Mark as completed",
+  "ordersIdCompleteHelp": "A completed order is not offered in new work entries. Its history and the debt stay.",
+  "ordersIdCompletedText": "Not offered in new work entries. The history and the debt stay.",
+  "ordersIdContractLeft": "Agreed {total}, still to charge {left}",
+  "@ordersIdContractLeft": {
+    "placeholders": {
+      "left": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "ordersIdContractOver": "Agreed {total}, charged {over} more",
+  "@ordersIdContractOver": {
+    "placeholders": {
+      "over": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "ordersIdDates": "Dates",
+  "ordersIdEditTitle": "Edit order",
+  "ordersIdFilesText": "The offer given to the client, the final receipt, photos of the site.",
+  "ordersIdFilesTitle": "Offer and files",
+  "ordersIdMethod": "Pricing",
+  "ordersIdNoCharges": "Nothing charged yet. A charge is what the client has to pay for the work.",
+  "ordersIdNoPayments": "No money received for this order yet.",
+  "ordersIdNoWork": "No work entries for this order yet.",
+  "ordersIdOwes": "The client owes",
+  "ordersIdPaymentsTitle": "Money received",
+  "ordersIdPlace": "Place",
+  "ordersIdRates": "By machine",
+  "ordersIdRecentOnly": "The latest {count} are shown.",
+  "@ordersIdRecentOnly": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "ordersIdReopen": "Return to active",
+  "ordersIdRounding": "Rounding",
+  "ordersIdTerms": "Agreed",
+  "ordersIdTitle": "Order",
+  "ordersIdWorkTitle": "Work",
+  "ordersIndexAdvance": "advance",
+  "ordersIndexAmountHelp": "The amount on the right is what the client still owes for the order.",
+  "ordersIndexChargeWeek": "Charge the week",
+  "ordersIndexCharges": "Charges",
+  "ordersIndexEmptyText": "An order is one job for a client: who pays, where the machines work and at what price. Work entries are then charged to the client from the order.",
+  "ordersIndexEmptyTitle": "No orders yet",
+  "ordersIndexNoActive": "No active orders.",
+  "ordersIndexNoCompleted": "No completed orders.",
+  "ordersIndexOwes": "owes",
+  "ordersIndexShowActive": "Show active",
+  "ordersIndexShowCompleted": "Show completed ({count})",
+  "@ordersIndexShowCompleted": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "ordersIndexTitle": "Orders",
+  "ordersNewTitle": "New order",
+  "ordersNoOrder": "No order",
+  "ordersUncharged": "Work not charged: {count}",
+  "@ordersUncharged": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "paymentFormAdvance": "advance {amount}",
+  "@paymentFormAdvance": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "paymentFormAmount": "Amount, {currency}",
+  "@paymentFormAmount": {
+    "placeholders": {
+      "currency": {
+        "type": "String"
+      }
+    }
+  },
+  "paymentFormChooseContact": "Choose a contact",
+  "paymentFormChooseEmployee": "Choose an employee",
+  "paymentFormContactFrom": "From whom",
+  "paymentFormContactTo": "To whom",
+  "paymentFormDate": "Date",
+  "paymentFormDeleteText": "Money and debts will be recalculated. This cannot be undone.",
+  "paymentFormDeleteTitle": "Delete this payment?",
+  "paymentFormDescription": "Note",
+  "paymentFormDirection": "Received or paid",
+  "paymentFormEmployeeInHelp": "Money the employee gave back. It increases what we owe them.",
+  "paymentFormEmployeeOutHelp": "Salary or an advance. It reduces what we owe this employee.",
+  "paymentFormExpense": "Purchase",
+  "paymentFormLeftToPay": "left to pay {amount}",
+  "@paymentFormLeftToPay": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "paymentFormNeedsReviewOff": "Use it when the amount, the date or the recipient is unclear.",
+  "paymentFormNeedsReviewOn": "Saved, but not counted in money and debts until you clarify it.",
+  "paymentFormNoExpense": "Not set",
+  "paymentFormOrder": "Order",
+  "paymentFormOwes": "owes {amount}",
+  "@paymentFormOwes": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "paymentFormPartyKind": "Contact or employee",
+  "paymentFormPartyKindsContact": "Contact",
+  "paymentFormPartyKindsEmployee": "Employee",
+  "paymentFormReference": "Transfer no.",
+  "paymentFormSaveAndAdd": "Save and more",
+  "paymentFormWeOwe": "we owe {amount}",
+  "@paymentFormWeOwe": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "paymentsFromExpense": "Paid with the expense",
+  "paymentsIn": "Received",
+  "paymentsNoParty": "No contact",
+  "paymentsOut": "Paid",
+  "payrollIndexAddEmployee": "Add employee",
+  "payrollIndexAdvance": "Advance {amount}",
+  "@payrollIndexAdvance": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "payrollIndexAllConfirmed": "Every day up to today is confirmed.",
+  "payrollIndexBeforeStart": "Days before {date}, the start of tracking, do not add to the debt: they are inside the old debt of the employee.",
+  "@payrollIndexBeforeStart": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "payrollIndexConfirmWeek": "Confirm the week",
+  "payrollIndexConfirmed": "confirmed",
+  "payrollIndexConfirmedToast": "Days confirmed: {count}",
+  "@payrollIndexConfirmedToast": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "payrollIndexEmployees": "Employees",
+  "payrollIndexEmpty": "not marked",
+  "payrollIndexEmptyText": "Add each worker with a daily rate. The week then opens filled in: Monday to Saturday as worked. You only correct the exceptions and confirm.",
+  "payrollIndexEmptyTitle": "Start with your employees",
+  "payrollIndexHint": "Days with a dashed frame are not confirmed yet and are not counted. Tap a day to change it, add a bonus or confirm it alone.",
+  "payrollIndexNoRate": "Set the daily rate first: {names}",
+  "@payrollIndexNoRate": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "payrollIndexNotConfirmed": "not confirmed",
+  "payrollIndexPay": "Pay",
+  "payrollIndexPayTitle": "Pay",
+  "payrollIndexPending": "Days to confirm",
+  "payrollIndexTitle": "Timesheet",
+  "payrollIndexWeOwe": "We owe {amount}",
+  "@payrollIndexWeOwe": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "payrollIndexWeekPay": "Confirmed for the week",
+  "periodMonth": "Month",
+  "periodNext": "Next period",
+  "periodPrevious": "Previous period",
+  "periodThisMonth": "This month",
+  "periodThisWeek": "This week",
+  "periodWeek": "Week",
+  "pricingMethodsDaily": "By the day",
+  "pricingMethodsFixed": "Fixed price",
+  "pricingMethodsHourly": "By the hour",
+  "pricingMethodsPerTrip": "By the trip",
+  "pricingMethodsWeekly": "By the week",
+  "pricingQuantitiesDaily0": "{count} day",
+  "@pricingQuantitiesDaily0": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "pricingQuantitiesDaily1": "{count} days",
+  "@pricingQuantitiesDaily1": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "pricingQuantitiesDaily2": "{count} days",
+  "@pricingQuantitiesDaily2": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "pricingQuantitiesFixed": "fixed",
+  "pricingQuantitiesHourly": "{count} h",
+  "@pricingQuantitiesHourly": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "pricingQuantitiesPerTrip0": "{count} trip",
+  "@pricingQuantitiesPerTrip0": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "pricingQuantitiesPerTrip1": "{count} trips",
+  "@pricingQuantitiesPerTrip1": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "pricingQuantitiesPerTrip2": "{count} trips",
+  "@pricingQuantitiesPerTrip2": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "pricingQuantitiesWeekly0": "{count} week",
+  "@pricingQuantitiesWeekly0": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "pricingQuantitiesWeekly1": "{count} weeks",
+  "@pricingQuantitiesWeekly1": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "pricingQuantitiesWeekly2": "{count} weeks",
+  "@pricingQuantitiesWeekly2": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "pricingRatesDaily": "{amount} per day",
+  "@pricingRatesDaily": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "pricingRatesFixed": "{amount} fixed",
+  "@pricingRatesFixed": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "pricingRatesHourly": "{amount} per hour",
+  "@pricingRatesHourly": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "pricingRatesPerTrip": "{amount} per trip",
+  "@pricingRatesPerTrip": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "pricingRatesWeekly": "{amount} per week",
+  "@pricingRatesWeekly": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "repairFormChooseMachine": "Choose a machine",
+  "repairFormCompletedOn": "Finished",
+  "repairFormCompletedOnHelp": "Still going",
+  "repairFormDescription": "Description",
+  "repairFormDescriptionHelp": "What broke and what was done.",
+  "repairFormMachine": "Machine",
+  "repairFormStartedOn": "Started",
+  "repairFormTitle": "What is repaired",
+  "repairFormTitleHelp": "For example: hydraulic hose replacement.",
+  "repairsIdAddExpense": "Add expense",
+  "repairsIdCost": "Cost of the repair",
+  "repairsIdDeleteHelp": "The expenses stay; they are only unlinked from the repair.",
+  "repairsIdDeleteText": "Its expenses stay in the list without a repair. The photos of the repair are removed. This cannot be undone.",
+  "repairsIdDeleteTitle": "Delete this repair?",
+  "repairsIdDeletedToast": "Repair deleted",
+  "repairsIdEdit": "Edit",
+  "repairsIdEditTitle": "Edit repair",
+  "repairsIdExpenses": "Expenses",
+  "repairsIdMachine": "Machine",
+  "repairsIdNoExpenses": "No expenses linked yet.",
+  "repairsIdTitle": "Repair",
+  "repairsIndexCompletedTitle": "Finished",
+  "repairsIndexEmptyText": "A repair collects several purchases into one breakdown, so you see what it cost in total.",
+  "repairsIndexEmptyTitle": "No repairs yet",
+  "repairsIndexOpenTitle": "In progress",
+  "repairsIndexTitle": "Repairs",
+  "repairsNewTitle": "New repair",
+  "repairsOpen": "In progress",
+  "repairsSince": "Since {date}",
+  "@repairsSince": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "resendConfirmationResend": "Send the link again",
+  "resendConfirmationResent": "The link was sent again",
+  "settingsCompany": "Company",
+  "settingsCurrency": "Currency",
+  "settingsInviteAction": "Invite partner",
+  "settingsInviteText": "Invite your partner so you both see the same numbers.",
+  "settingsLanguage": "Language",
+  "settingsName": "Name",
+  "settingsNotSet": "Not set",
+  "settingsOpeningCash": "Company money that morning, {currency}",
+  "@settingsOpeningCash": {
+    "placeholders": {
+      "currency": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsOpeningCashHelp": "Cash plus bank accounts, one number. Leave empty if you cannot name it yet.",
+  "settingsProfile": "Profile",
+  "settingsReadOnly": "Only the owner can change company settings.",
+  "settingsStart": "Start of tracking",
+  "settingsStartDate": "Start date",
+  "settingsStartHelp": "Money and debts are counted from this day. Payments earlier than this date cannot be entered.",
+  "settingsStartNote": "Note",
+  "settingsTimeZone": "Time zone",
+  "settingsTimeZoneLabel": "Time zone",
+  "settingsTitle": "Settings",
+  "setupCreate": "Create company",
+  "setupText": "All equipment, work and money will be kept inside it.",
+  "setupTitle": "Create your company",
+  "timesheetDaySheetAmount": "Amount",
+  "timesheetDaySheetAmountHelp": "For a part of a day, a paid absence or a special arrangement.",
+  "timesheetDaySheetBonus": "Bonus",
+  "timesheetDaySheetBonusHelp": "A weekly bonus is entered once, usually on Saturday.",
+  "timesheetDaySheetByRate": "Paid by the daily rate: {amount}",
+  "@timesheetDaySheetByRate": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "timesheetDaySheetClear": "Clear the day",
+  "timesheetDaySheetClearedToast": "Day cleared",
+  "timesheetDaySheetClose": "Close",
+  "timesheetDaySheetConfirm": "Confirm",
+  "timesheetDaySheetConfirmedTitle": "Confirmed",
+  "timesheetDaySheetConfirmedToast": "Day confirmed",
+  "timesheetDaySheetFrozen": "Confirmed with {amount}",
+  "@timesheetDaySheetFrozen": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "timesheetDaySheetFutureHelp": "A day in the future can be marked, but not confirmed.",
+  "timesheetDaySheetNoRate": "The daily rate is not set. Set it in the employee card before confirming.",
+  "timesheetDaySheetNote": "Note",
+  "timesheetDaySheetReopen": "Reopen",
+  "timesheetDaySheetReopenHelp": "A confirmed day keeps its amount even if the rate changes later. Reopen it to count it again with the current rate.",
+  "timesheetDaySheetSaveDraft": "Without confirming",
+  "timesheetDaySheetStatus": "What happened that day",
+  "timesheetDaySheetUnpaid": "Not paid",
+  "timesheetStatusesAvailable": "Ready, no orders",
+  "timesheetStatusesDayOff": "Day off",
+  "timesheetStatusesLeave": "Time off",
+  "timesheetStatusesOther": "Other amount",
+  "timesheetStatusesSick": "Sick",
+  "timesheetStatusesWorked": "Worked",
+  "unitsDays0": "{count} day",
+  "@unitsDays0": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "unitsDays1": "{count} days",
+  "@unitsDays1": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "unitsDays2": "{count} days",
+  "@unitsDays2": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "unitsHours": "{count} h",
+  "@unitsHours": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "unitsLiters": "{count} L",
+  "@unitsLiters": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "unitsMinutes": "{count} min",
+  "@unitsMinutes": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "unitsTrips0": "{count} trip",
+  "@unitsTrips0": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "unitsTrips1": "{count} trips",
+  "@unitsTrips1": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "unitsTrips2": "{count} trips",
+  "@unitsTrips2": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "validationAmount": "Enter an amount greater than zero",
+  "validationDate": "Choose a date",
+  "validationDateBeforeStart": "The date cannot be earlier than the start of tracking",
+  "validationDateInFuture": "The date cannot be later than today",
+  "validationEmail": "Enter a valid email",
+  "validationNumber": "Enter a number",
+  "validationPasswordMin": "At least 8 characters",
+  "validationRequired": "Required",
+  "validationSignedAmount": "Enter an amount, for example 1500 or -1500",
+  "validationTooLong": "Too long",
+  "workEntryFormAddInterval": "Add interval",
+  "workEntryFormAddMachine": "Add machine",
+  "workEntryFormChargedText": "The machine, the date, the amount of work and the order stay as they are. To change them, take the entry out of the charge first.",
+  "workEntryFormChargedTitle": "This work is charged to the client",
+  "workEntryFormChooseMachine": "Choose a machine",
+  "workEntryFormDate": "Date",
+  "workEntryFormDeleteText": "It will be removed from the totals. This cannot be undone.",
+  "workEntryFormDeleteTitle": "Delete this entry?",
+  "workEntryFormDescription": "Description",
+  "workEntryFormEnd": "End",
+  "workEntryFormHours": "h",
+  "workEntryFormIntervals": "Work time",
+  "workEntryFormIntervalsRequired": "Enter the start and the end of each interval",
+  "workEntryFormMachine": "Machine",
+  "workEntryFormMinutes": "min",
+  "workEntryFormModeIntervals": "From - to",
+  "workEntryFormModeTotal": "Total time",
+  "workEntryFormModeTrips": "Trips",
+  "workEntryFormNeedsReviewOff": "Use it when something is missing or unclear.",
+  "workEntryFormNeedsReviewOn": "Saved, but not counted in totals until you clarify it.",
+  "workEntryFormNetTime": "Net time: {amount}",
+  "@workEntryFormNetTime": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "workEntryFormNoMachinesTitle": "Add a machine first, then enter its work.",
+  "workEntryFormOpenCharge": "Open the charge",
+  "workEntryFormOrder": "Order",
+  "workEntryFormOverlapWarning": "This machine already has work at this time on this day.",
+  "workEntryFormPlace": "Place",
+  "workEntryFormRemoveInterval": "Remove interval",
+  "workEntryFormSaveAndAdd": "Save and add",
+  "workEntryFormSourceText": "Original message",
+  "workEntryFormSourceTextHelp": "Paste the message as it is.",
+  "workEntryFormStart": "Start",
+  "workEntryFormTimeFormat": "Enter time like 08:40",
+  "workEntryFormTotalHelp": "Net working time. Lunch is not subtracted again.",
+  "workEntryFormTotalTime": "Worked",
+  "workEntryFormTrips": "Trips",
+  "workEntryFormTripsSuffix": "for the day",
+  "workIdDeletedToast": "Entry deleted",
+  "workIdNotFound": "Entry not found.",
+  "workIdTitle": "Work entry",
+  "workIndexAddEntry": "Add entry",
+  "workIndexAddFor": "Add work: {machine}",
+  "@workIndexAddFor": {
+    "placeholders": {
+      "machine": {
+        "type": "String"
+      }
+    }
+  },
+  "workIndexAddMachine": "Add machine",
+  "workIndexCellLabel": "{machine}, {date}",
+  "@workIndexCellLabel": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "machine": {
+        "type": "String"
+      }
+    }
+  },
+  "workIndexDay": "Day",
+  "workIndexDayEmpty": "No work entered for this day.",
+  "workIndexEmptyText": "Add your machines first. Then this screen shows hours and trips of each machine by day.",
+  "workIndexEmptyTitle": "No machines yet",
+  "workIndexHint": "Tap a cell to add work or open the day. Yellow cells have entries to clarify; they are not in the totals.",
+  "workIndexIdle": "No work yet",
+  "workIndexNextWeek": "Next week",
+  "workIndexPreviousWeek": "Previous week",
+  "workIndexReviewNote": "Entries to clarify are not in the totals.",
+  "workIndexTitle": "Work",
+  "workIndexWeek": "Week",
+  "workNewTitle": "New work entry",
+  "workNothingToRepeat": "Nothing to copy: no earlier work, or this day already has entries.",
+  "workRepeatPrevious": "Repeat previous day",
+  "workRepeated": "Copied from {date}: {count}",
+  "@workRepeated": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  }
+}
