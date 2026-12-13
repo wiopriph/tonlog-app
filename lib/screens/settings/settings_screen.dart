@@ -17,6 +17,7 @@ import '../../logic/money.dart';
 import '../../logic/settings.dart';
 import '../../theme/paper.dart';
 import '../../widgets/paper.dart';
+import 'delete_account_screen.dart';
 
 /// One form and one save for the company, the start of tracking and the profile. A manager changes only the profile.
 class SettingsScreen extends ConsumerStatefulWidget {
@@ -355,6 +356,8 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
               ],
             ),
           ],
+          const SizedBox(height: PaperSize.blockGap),
+          Center(child: LinkText(label: texts.deleteAccountTitle, color: colors.danger, onTap: () => openDeleteAccount(context))),
         ],
       ),
       bottomNavigationBar: KeyboardActionBar(children: [PrimaryButton(label: texts.commonSave, onPressed: _save, isLoading: _isSaving)]),

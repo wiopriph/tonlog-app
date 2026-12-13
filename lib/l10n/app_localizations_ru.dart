@@ -79,6 +79,9 @@ class AppLocalizationsRu extends AppLocalizations {
   String get appUpdateTitle => 'Обновите приложение';
 
   @override
+  String get appleButtonLabel => 'Продолжить с Apple';
+
+  @override
   String get attachmentsAdd => 'Добавить фото или файл';
 
   @override
@@ -919,6 +922,40 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get debtsTitle => 'Долги';
+
+  @override
+  String get deleteAccountConfirmTitle => 'Удалить аккаунт?';
+
+  @override
+  String get deleteAccountDoneToast => 'Аккаунт удален';
+
+  @override
+  String get deleteAccountManagerText =>
+      'Ваш аккаунт будет удален. Компания и все записи в ней останутся. Это нельзя отменить.';
+
+  @override
+  String get deleteAccountMembersText =>
+      'У компании есть другие участники. Сначала отзовите их доступ, затем удалите аккаунт.';
+
+  @override
+  String get deleteAccountNameLabel =>
+      'Введите название компании для подтверждения';
+
+  @override
+  String get deleteAccountNameMismatch =>
+      'Название не совпадает с названием компании.';
+
+  @override
+  String deleteAccountOwnerText(String company) {
+    return 'Компания $company будет удалена со всеми записями, фото и файлами, вместе с вашим аккаунтом. Это нельзя отменить.';
+  }
+
+  @override
+  String get deleteAccountPlainText =>
+      'Ваш аккаунт будет удален. Это нельзя отменить.';
+
+  @override
+  String get deleteAccountTitle => 'Удалить аккаунт';
 
   @override
   String get employeeFormDailyRate => 'Ставка';

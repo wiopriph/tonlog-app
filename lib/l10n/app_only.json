@@ -48,5 +48,55 @@
     "en": "Terms of Service",
     "th": "ข้อกำหนดการใช้งาน",
     "ru": "Условия использования"
+  },
+  "appleButtonLabel": {
+    "en": "Continue with Apple",
+    "th": "ดำเนินการต่อด้วย Apple",
+    "ru": "Продолжить с Apple"
+  },
+  "deleteAccountTitle": {
+    "en": "Delete account",
+    "th": "ลบบัญชี",
+    "ru": "Удалить аккаунт"
+  },
+  "deleteAccountPlainText": {
+    "en": "Your account will be deleted. This cannot be undone.",
+    "th": "บัญชีของคุณจะถูกลบ ไม่สามารถย้อนกลับได้",
+    "ru": "Ваш аккаунт будет удален. Это нельзя отменить."
+  },
+  "deleteAccountManagerText": {
+    "en": "Your account will be deleted. The company and everything recorded in it stay. This cannot be undone.",
+    "th": "บัญชีของคุณจะถูกลบ บริษัทและข้อมูลที่บันทึกไว้ทั้งหมดยังคงอยู่ ไม่สามารถย้อนกลับได้",
+    "ru": "Ваш аккаунт будет удален. Компания и все записи в ней останутся. Это нельзя отменить."
+  },
+  "deleteAccountOwnerText": {
+    "en": "The company {company} will be deleted with all its records, photos and files, together with your account. This cannot be undone.",
+    "th": "บริษัท {company} จะถูกลบพร้อมรายการ รูปภาพ และไฟล์ทั้งหมด รวมถึงบัญชีของคุณ ไม่สามารถย้อนกลับได้",
+    "ru": "Компания {company} будет удалена со всеми записями, фото и файлами, вместе с вашим аккаунтом. Это нельзя отменить."
+  },
+  "deleteAccountNameLabel": {
+    "en": "Type the company name to confirm",
+    "th": "พิมพ์ชื่อบริษัทเพื่อยืนยัน",
+    "ru": "Введите название компании для подтверждения"
+  },
+  "deleteAccountNameMismatch": {
+    "en": "The name does not match the company name.",
+    "th": "ชื่อไม่ตรงกับชื่อบริษัท",
+    "ru": "Название не совпадает с названием компании."
+  },
+  "deleteAccountMembersText": {
+    "en": "Other people still have access to the company. Revoke their access first, then delete the account.",
+    "th": "ยังมีคนอื่นเข้าถึงบริษัทนี้ได้ ยกเลิกสิทธิ์ของพวกเขาก่อน แล้วจึงลบบัญชี",
+    "ru": "У компании есть другие участники. Сначала отзовите их доступ, затем удалите аккаунт."
+  },
+  "deleteAccountConfirmTitle": {
+    "en": "Delete the account?",
+    "th": "ลบบัญชีหรือไม่",
+    "ru": "Удалить аккаунт?"
+  },
+  "deleteAccountDoneToast": {
+    "en": "Account deleted",
+    "th": "ลบบัญชีแล้ว",
+    "ru": "Аккаунт удален"
   }
 }

@@ -12,6 +12,7 @@ import '../logic/errors.dart';
 import '../theme/paper.dart';
 import '../widgets/paper.dart';
 import 'auth/auth_scaffold.dart';
+import 'settings/delete_account_screen.dart';
 
 /// The first sign-in: the user creates the company that will hold all machines, work and money.
 class SetupScreen extends ConsumerStatefulWidget {
@@ -165,6 +166,7 @@ class _SetupScreenState extends ConsumerState<SetupScreen> {
         PrimaryButton(label: texts.setupCreate, onPressed: _submit, isLoading: _isSubmitting),
         const SizedBox(height: 8),
         LinkText(label: texts.commonSignOut, onTap: () => ref.read(accountProvider.notifier).signOut()),
+        LinkText(label: texts.deleteAccountTitle, color: context.colors.danger, onTap: () => openDeleteAccount(context)),
       ],
     );
   }

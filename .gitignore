@@ -53,3 +53,8 @@ app.*.map.json
 
 # Browser preview for development only; the app ships for iOS and Android
 /web/
+
+# The upload key of Google Play and its passwords
+/android/key.properties
+*.jks
+*.keystore

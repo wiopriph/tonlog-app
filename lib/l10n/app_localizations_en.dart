@@ -79,6 +79,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get appUpdateTitle => 'Update the app';
 
   @override
+  String get appleButtonLabel => 'Continue with Apple';
+
+  @override
   String get attachmentsAdd => 'Add photo or file';
 
   @override
@@ -918,6 +921,39 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get debtsTitle => 'Debts';
+
+  @override
+  String get deleteAccountConfirmTitle => 'Delete the account?';
+
+  @override
+  String get deleteAccountDoneToast => 'Account deleted';
+
+  @override
+  String get deleteAccountManagerText =>
+      'Your account will be deleted. The company and everything recorded in it stay. This cannot be undone.';
+
+  @override
+  String get deleteAccountMembersText =>
+      'Other people still have access to the company. Revoke their access first, then delete the account.';
+
+  @override
+  String get deleteAccountNameLabel => 'Type the company name to confirm';
+
+  @override
+  String get deleteAccountNameMismatch =>
+      'The name does not match the company name.';
+
+  @override
+  String deleteAccountOwnerText(String company) {
+    return 'The company $company will be deleted with all its records, photos and files, together with your account. This cannot be undone.';
+  }
+
+  @override
+  String get deleteAccountPlainText =>
+      'Your account will be deleted. This cannot be undone.';
+
+  @override
+  String get deleteAccountTitle => 'Delete account';
 
   @override
   String get employeeFormDailyRate => 'Rate';

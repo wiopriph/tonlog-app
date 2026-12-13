@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
+import 'social_sign_in.dart';
 
 class Profile {
   const Profile({required this.id, required this.displayName, this.uiLocale});
@@ -159,7 +160,19 @@ class AccountController extends AsyncNotifier<Account?> {
     }
   }
 
+  /// After the account is deleted on the server: there is nobody to sign out there, only the local session to drop.
+  Future<void> forgetSession() async {
+    try {
+      await _client.auth.signOut(scope: SignOutScope.local);
+    } on Object {
+      // The session of a deleted account is useless either way.
+    }
+    _loadedAt = null;
+    state = const AsyncData(null);
+  }
+
   Future<void> signOut() async {
+    await SocialSignIn.forgetGoogle();
     try {
       await _client.auth.signOut();
     } on AuthException {

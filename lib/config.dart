@@ -22,6 +22,23 @@ class AppConfig {
 
   static Uri get inviteUrl => Uri.parse('$_siteApiUrl/api/members/invite');
 
+  static Uri get deleteAccountUrl => Uri.parse('$_siteApiUrl/api/account/delete');
+
+  // The web client is the one the Google provider of Supabase is set up with; the iOS client is needed on iPhone only.
+  static const googleWebClientId = String.fromEnvironment('GOOGLE_WEB_CLIENT_ID');
+  static const googleIosClientId = String.fromEnvironment('GOOGLE_IOS_CLIENT_ID');
+  static const _isAppleSignInOn = bool.fromEnvironment('APPLE_SIGN_IN');
+
+  static bool get hasGoogleSignIn {
+    if (kIsWeb || googleWebClientId.isEmpty) {
+      return false;
+    }
+    return defaultTargetPlatform == TargetPlatform.android || (defaultTargetPlatform == TargetPlatform.iOS && googleIosClientId.isNotEmpty);
+  }
+
+  // Apple asks for its own sign-in next to Google's; on Android it is not required and not offered.
+  static bool get hasAppleSignIn => !kIsWeb && _isAppleSignInOn && defaultTargetPlatform == TargetPlatform.iOS;
+
   /// A public page of the site in the given language: '/guide' -> 'https://tonlog.com/ru/guide'.
   static Uri sitePage(String path, String locale) {
     return Uri.parse(locale == 'en' ? '$siteUrl$path' : '$siteUrl/$locale$path');

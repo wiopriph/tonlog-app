@@ -79,6 +79,9 @@ class AppLocalizationsTh extends AppLocalizations {
   String get appUpdateTitle => 'อัปเดตแอป';
 
   @override
+  String get appleButtonLabel => 'ดำเนินการต่อด้วย Apple';
+
+  @override
   String get attachmentsAdd => 'เพิ่มรูปหรือไฟล์';
 
   @override
@@ -921,6 +924,38 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get debtsTitle => 'ยอดค้าง';
+
+  @override
+  String get deleteAccountConfirmTitle => 'ลบบัญชีหรือไม่';
+
+  @override
+  String get deleteAccountDoneToast => 'ลบบัญชีแล้ว';
+
+  @override
+  String get deleteAccountManagerText =>
+      'บัญชีของคุณจะถูกลบ บริษัทและข้อมูลที่บันทึกไว้ทั้งหมดยังคงอยู่ ไม่สามารถย้อนกลับได้';
+
+  @override
+  String get deleteAccountMembersText =>
+      'ยังมีคนอื่นเข้าถึงบริษัทนี้ได้ ยกเลิกสิทธิ์ของพวกเขาก่อน แล้วจึงลบบัญชี';
+
+  @override
+  String get deleteAccountNameLabel => 'พิมพ์ชื่อบริษัทเพื่อยืนยัน';
+
+  @override
+  String get deleteAccountNameMismatch => 'ชื่อไม่ตรงกับชื่อบริษัท';
+
+  @override
+  String deleteAccountOwnerText(String company) {
+    return 'บริษัท $company จะถูกลบพร้อมรายการ รูปภาพ และไฟล์ทั้งหมด รวมถึงบัญชีของคุณ ไม่สามารถย้อนกลับได้';
+  }
+
+  @override
+  String get deleteAccountPlainText =>
+      'บัญชีของคุณจะถูกลบ ไม่สามารถย้อนกลับได้';
+
+  @override
+  String get deleteAccountTitle => 'ลบบัญชี';
 
   @override
   String get employeeFormDailyRate => 'ค่าแรง';

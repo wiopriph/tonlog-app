@@ -226,6 +226,12 @@ abstract class AppLocalizations {
   /// **'Update the app'**
   String get appUpdateTitle;
 
+  /// No description provided for @appleButtonLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue with Apple'**
+  String get appleButtonLabel;
+
   /// No description provided for @attachmentsAdd.
   ///
   /// In en, this message translates to:
@@ -1697,6 +1703,60 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Debts'**
   String get debtsTitle;
+
+  /// No description provided for @deleteAccountConfirmTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete the account?'**
+  String get deleteAccountConfirmTitle;
+
+  /// No description provided for @deleteAccountDoneToast.
+  ///
+  /// In en, this message translates to:
+  /// **'Account deleted'**
+  String get deleteAccountDoneToast;
+
+  /// No description provided for @deleteAccountManagerText.
+  ///
+  /// In en, this message translates to:
+  /// **'Your account will be deleted. The company and everything recorded in it stay. This cannot be undone.'**
+  String get deleteAccountManagerText;
+
+  /// No description provided for @deleteAccountMembersText.
+  ///
+  /// In en, this message translates to:
+  /// **'Other people still have access to the company. Revoke their access first, then delete the account.'**
+  String get deleteAccountMembersText;
+
+  /// No description provided for @deleteAccountNameLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Type the company name to confirm'**
+  String get deleteAccountNameLabel;
+
+  /// No description provided for @deleteAccountNameMismatch.
+  ///
+  /// In en, this message translates to:
+  /// **'The name does not match the company name.'**
+  String get deleteAccountNameMismatch;
+
+  /// No description provided for @deleteAccountOwnerText.
+  ///
+  /// In en, this message translates to:
+  /// **'The company {company} will be deleted with all its records, photos and files, together with your account. This cannot be undone.'**
+  String deleteAccountOwnerText(String company);
+
+  /// No description provided for @deleteAccountPlainText.
+  ///
+  /// In en, this message translates to:
+  /// **'Your account will be deleted. This cannot be undone.'**
+  String get deleteAccountPlainText;
+
+  /// No description provided for @deleteAccountTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete account'**
+  String get deleteAccountTitle;
 
   /// No description provided for @employeeFormDailyRate.
   ///

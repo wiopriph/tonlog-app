@@ -11,6 +11,7 @@ import '../../logic/validation.dart';
 import '../../theme/paper.dart';
 import '../../widgets/paper.dart';
 import 'auth_scaffold.dart';
+import 'social_buttons.dart';
 import 'resend_confirmation.dart';
 
 class SignupScreen extends ConsumerStatefulWidget {
@@ -182,6 +183,7 @@ class _SignupScreenState extends ConsumerState<SignupScreen> {
         ),
         const SizedBox(height: 16),
         PrimaryButton(label: texts.authSignupSignUp, onPressed: _submit, isLoading: _isSubmitting),
+        SocialButtons(onError: (message) => setState(() => _errorMessage = message)),
         const SizedBox(height: 12),
         _agreement(context),
         const SizedBox(height: 4),

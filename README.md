@@ -22,6 +22,10 @@ Texts are never edited here. They come from the web cabinet:
 
 Texts that exist only in the app live in `lib/l10n/app_only.json`, always in English, Thai and Russian.
 
+## Release
+
+Sign-in with Google and Apple, account deletion, the icon and the builds for the stores: see `docs/release.md`.
+
 ## Checks
 
     flutter analyze

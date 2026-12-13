@@ -101,6 +101,20 @@ void main() {
     expect(member(status: 'revoked').canBeInvitedAgain, isFalse);
   });
 
+  test('other members block deleting the account until their access is revoked', () {
+    final owner = Member(id: 'own', userId: 'me', role: 'owner', status: 'active', createdAt: '2026-12-01T08:00:00Z');
+    expect(hasOtherMembers([owner], 'me'), isFalse);
+    expect(hasOtherMembers([owner, member(status: 'revoked')], 'me'), isFalse);
+    expect(hasOtherMembers([owner, member()], 'me'), isTrue);
+    expect(hasOtherMembers([owner, member(status: 'invited')], 'me'), isTrue);
+  });
+
+  test('the typed company name is compared without case and outer spaces', () {
+    expect(isSameCompanyName('  superman demo ', 'Superman Demo'), isTrue);
+    expect(isSameCompanyName('Superman', 'Superman Demo'), isFalse);
+    expect(isSameCompanyName('', 'Superman Demo'), isFalse);
+  });
+
   test('the invited email is trimmed and lowered', () {
     expect(inviteEmail('  Partner@Example.com '), 'partner@example.com');
     expect(inviteEmail('partner'), isNull);

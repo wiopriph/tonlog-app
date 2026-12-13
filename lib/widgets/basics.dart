@@ -161,12 +161,15 @@ class PrimaryButton extends StatelessWidget {
 }
 
 class SecondaryButton extends StatelessWidget {
-  const SecondaryButton({super.key, required this.label, required this.onPressed, this.isLoading = false, this.icon});
+  const SecondaryButton({super.key, required this.label, required this.onPressed, this.isLoading = false, this.icon, this.leading});
 
   final String label;
   final VoidCallback? onPressed;
   final bool isLoading;
   final IconData? icon;
+
+  /// A colored mark in place of the icon, such as the logo of a sign-in provider.
+  final Widget? leading;
 
   @override
   Widget build(BuildContext context) {
@@ -179,6 +182,7 @@ class SecondaryButton extends StatelessWidget {
       frame: colors.line,
       isLoading: isLoading,
       icon: icon,
+      leading: leading,
     );
   }
 }
@@ -207,6 +211,7 @@ class _ButtonShape extends StatelessWidget {
     required this.isLoading,
     this.frame,
     this.icon,
+    this.leading,
   });
 
   final String label;
@@ -216,6 +221,7 @@ class _ButtonShape extends StatelessWidget {
   final Color? frame;
   final bool isLoading;
   final IconData? icon;
+  final Widget? leading;
 
   @override
   Widget build(BuildContext context) {
@@ -241,6 +247,8 @@ class _ButtonShape extends StatelessWidget {
                     padding: const EdgeInsets.only(right: 8),
                     child: SizedBox.square(dimension: 16, child: CircularProgressIndicator(strokeWidth: 2, color: foreground)),
                   )
+                else if (leading != null)
+                  Padding(padding: const EdgeInsets.only(right: 8), child: leading)
                 else if (icon != null)
                   Padding(padding: const EdgeInsets.only(right: 8), child: Icon(icon, size: 20, color: foreground)),
                 Flexible(

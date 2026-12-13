@@ -10,6 +10,7 @@ import '../../logic/validation.dart';
 import '../../theme/paper.dart';
 import '../../widgets/paper.dart';
 import 'auth_scaffold.dart';
+import 'social_buttons.dart';
 import 'resend_confirmation.dart';
 
 class LoginScreen extends ConsumerStatefulWidget {
@@ -107,6 +108,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
         ),
         const SizedBox(height: 16),
         PrimaryButton(label: texts.authLoginSignIn, onPressed: _submit, isLoading: _isSubmitting),
+        SocialButtons(onError: (message) => setState(() => _errorMessage = message)),
         const SizedBox(height: 12),
         LinkText(label: texts.authLoginForgotPassword, onTap: () => context.push('/auth/reset-password')),
         Wrap(

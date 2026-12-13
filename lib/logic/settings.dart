@@ -111,3 +111,11 @@ String? inviteEmail(String text) {
   final email = text.trim().toLowerCase();
   return isValidEmail(email) ? email : null;
 }
+
+/// The owner deletes the account only when nobody else still has access to the company.
+bool hasOtherMembers(List<Member> members, String ownUserId) {
+  return members.any((member) => member.userId != ownUserId && member.status != 'revoked');
+}
+
+/// The typed confirmation against the company name, as the database compares them.
+bool isSameCompanyName(String typed, String companyName) => typed.trim().toLowerCase() == companyName.trim().toLowerCase();

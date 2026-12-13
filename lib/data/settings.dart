@@ -70,6 +70,32 @@ class SettingsData {
     return answer['outcome'] == 'added' ? InviteOutcome.added : InviteOutcome.invited;
   }
 
+  /// Deletes the sign-in; the only owner loses the company too and names it to confirm.
+  Future<void> deleteAccount({String companyName = ''}) async {
+    final token = _client.auth.currentSession?.accessToken ?? '';
+    final http.Response response;
+    try {
+      response = await http
+          .post(
+            AppConfig.deleteAccountUrl,
+            headers: {'Authorization': 'Bearer $token', 'Content-Type': 'application/json'},
+            body: jsonEncode({'companyName': companyName}),
+          )
+          .timeout(const Duration(seconds: 60));
+    } on Object {
+      throw const SiteException(null);
+    }
+    if (response.statusCode < 200 || response.statusCode >= 300) {
+      Object? body;
+      try {
+        body = jsonDecode(response.body);
+      } on FormatException {
+        body = null;
+      }
+      throw SiteException(body is Map<String, dynamic> ? body['statusMessage'] as String? : null);
+    }
+  }
+
   Future<void> revoke(String memberId) async {
     await _client.rpc<Object?>('revoke_member', params: {'p_member_id': memberId});
   }

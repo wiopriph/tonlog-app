@@ -1,0 +1,7 @@
+{
+  "SUPABASE_URL": "https://<project>.supabase.co",
+  "SUPABASE_KEY": "<publishable key>",
+  "GOOGLE_WEB_CLIENT_ID": "<web client id>.apps.googleusercontent.com",
+  "GOOGLE_IOS_CLIENT_ID": "<ios client id>.apps.googleusercontent.com",
+  "APPLE_SIGN_IN": "true"
+}

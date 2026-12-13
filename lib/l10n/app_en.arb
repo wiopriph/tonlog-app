@@ -35,6 +35,7 @@
   "appUpdateButton": "Update",
   "appUpdateText": "This version of Tonlog is no longer supported. Install the latest version to continue.",
   "appUpdateTitle": "Update the app",
+  "appleButtonLabel": "Continue with Apple",
   "attachmentsAdd": "Add photo or file",
   "attachmentsBadType": "Only photos and PDF files can be attached.",
   "attachmentsCannotRead": "This photo could not be read. Save it as JPEG and try again.",
@@ -585,6 +586,22 @@
   "debtsStaffEmpty": "No salary debt to employees.",
   "debtsStaffTitle": "We owe employees",
   "debtsTitle": "Debts",
+  "deleteAccountConfirmTitle": "Delete the account?",
+  "deleteAccountDoneToast": "Account deleted",
+  "deleteAccountManagerText": "Your account will be deleted. The company and everything recorded in it stay. This cannot be undone.",
+  "deleteAccountMembersText": "Other people still have access to the company. Revoke their access first, then delete the account.",
+  "deleteAccountNameLabel": "Type the company name to confirm",
+  "deleteAccountNameMismatch": "The name does not match the company name.",
+  "deleteAccountOwnerText": "The company {company} will be deleted with all its records, photos and files, together with your account. This cannot be undone.",
+  "@deleteAccountOwnerText": {
+    "placeholders": {
+      "company": {
+        "type": "String"
+      }
+    }
+  },
+  "deleteAccountPlainText": "Your account will be deleted. This cannot be undone.",
+  "deleteAccountTitle": "Delete account",
   "employeeFormDailyRate": "Rate",
   "employeeFormDailyRateHelp": "A new rate applies to days that are not confirmed yet. Confirmed days keep the amount they were confirmed with.",
   "employeeFormName": "Name",
