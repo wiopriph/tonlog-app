@@ -6,6 +6,10 @@ class AppConfig {
   static const supabaseKey = String.fromEnvironment('SUPABASE_KEY');
   static const siteUrl = 'https://tonlog.com';
 
+  // The server of the site that sends invitations; a local run points it at the local web cabinet.
+  // The Android emulator reaches it through 'adb reverse tcp:3010 tcp:3010'.
+  static const _siteApiUrl = String.fromEnvironment('SITE_URL', defaultValue: siteUrl);
+
   static bool get isComplete => _supabaseUrl.isNotEmpty && supabaseKey.isNotEmpty;
 
   static String get supabaseUrl {
@@ -15,6 +19,8 @@ class AppConfig {
     }
     return _supabaseUrl;
   }
+
+  static Uri get inviteUrl => Uri.parse('$_siteApiUrl/api/members/invite');
 
   /// A public page of the site in the given language: '/guide' -> 'https://tonlog.com/ru/guide'.
   static Uri sitePage(String path, String locale) {

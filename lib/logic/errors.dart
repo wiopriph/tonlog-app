@@ -3,12 +3,20 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 import '../l10n/app_localizations.dart';
 import '../l10n/text_lookups.dart';
 
+/// An error answered by the server of the site: the code comes in statusMessage.
+class SiteException implements Exception {
+  const SiteException(this.code);
+
+  final String? code;
+}
+
 /// The code an error carries: Auth errors have a code, database functions raise the code as the message.
 String? errorCode(Object? error) {
   final candidates = switch (error) {
     AuthException() => [error.code, error.message],
     PostgrestException() => [error.message, error.code],
     StorageException() => [error.message],
+    SiteException() => [error.code],
     String() => [error],
     _ => const <String?>[],
   };

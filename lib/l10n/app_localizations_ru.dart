@@ -1872,7 +1872,13 @@ class AppLocalizationsRu extends AppLocalizations {
   String get menuPayroll => 'Табель и зарплата';
 
   @override
+  String get menuPrivacy => 'Политика конфиденциальности';
+
+  @override
   String get menuSettings => 'Настройки';
+
+  @override
+  String get menuTerms => 'Условия использования';
 
   @override
   String get moneyIdAutoText =>

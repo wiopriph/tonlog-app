@@ -40,6 +40,11 @@ class Company {
 
   /// Payments and debts are counted from this day; null until the owner sets it.
   String? get trackingStartOn => row['tracking_start_on'] as String?;
+
+  /// Null means the owner has not named the money at the start, which is not the same as zero.
+  int? get openingCashMinor => (row['opening_cash_minor'] as num?)?.toInt();
+
+  String get openingCashNote => row['opening_cash_note'] as String? ?? '';
 }
 
 class Membership {
@@ -141,6 +146,14 @@ class AccountController extends AsyncNotifier<Account?> {
     _loadedAt = DateTime.now();
     final fresh = await AsyncValue.guard(_load);
     // A failed background refresh keeps what is on screen; the next screen load reports the problem itself.
+    if (fresh.hasValue) {
+      state = fresh;
+    }
+  }
+
+  /// After the settings are saved: reads the account again without leaving the screen.
+  Future<void> refresh() async {
+    final fresh = await AsyncValue.guard(_load);
     if (fresh.hasValue) {
       state = fresh;
     }

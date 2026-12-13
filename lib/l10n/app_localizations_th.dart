@@ -1867,7 +1867,13 @@ class AppLocalizationsTh extends AppLocalizations {
   String get menuPayroll => 'ตารางลงเวลาและค่าแรง';
 
   @override
+  String get menuPrivacy => 'นโยบายความเป็นส่วนตัว';
+
+  @override
   String get menuSettings => 'การตั้งค่า';
+
+  @override
+  String get menuTerms => 'ข้อกำหนดการใช้งาน';
 
   @override
   String get moneyIdAutoText =>

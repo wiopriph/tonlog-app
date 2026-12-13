@@ -1873,7 +1873,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get menuPayroll => 'Timesheet and salary';
 
   @override
+  String get menuPrivacy => 'Privacy Policy';
+
+  @override
   String get menuSettings => 'Settings';
+
+  @override
+  String get menuTerms => 'Terms of Service';
 
   @override
   String get moneyIdAutoText =>

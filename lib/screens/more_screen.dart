@@ -38,6 +38,11 @@ List<List<_MenuLink>> _menuGroups(AppLocalizations texts, {required bool isOwner
   ];
 }
 
+// Pages of the public site open in the browser of the system, in the language of the app.
+void _openSitePage(BuildContext context, String path) {
+  launchUrl(AppConfig.sitePage(path, context.localeCode), mode: LaunchMode.inAppBrowserView);
+}
+
 class MoreScreen extends ConsumerWidget {
   const MoreScreen({super.key});
 
@@ -69,11 +74,17 @@ class MoreScreen extends ConsumerWidget {
                   label: link.label,
                   icon: link.icon,
                   onTap: () {
-                    if (link.section == 'guide') {
-                      launchUrl(AppConfig.sitePage('/guide', context.localeCode), mode: LaunchMode.inAppBrowserView);
-                    } else {
+                    switch (link.section) {
+                      case 'guide':
+                        _openSitePage(context, '/guide');
                       // Debts belong to the Money section, as in the web cabinet.
-                      context.go(link.section == 'debts' ? '/money/debts' : '/more/${link.section}');
+                      case 'debts':
+                        context.go('/money/debts');
+                      // An entry screen covers the bottom bar, so it is put on top of the menu.
+                      case 'settings':
+                        context.push('/more/settings');
+                      default:
+                        context.go('/more/${link.section}');
                     }
                   },
                 ),
@@ -81,6 +92,13 @@ class MoreScreen extends ConsumerWidget {
           ),
           const SizedBox(height: PaperSize.blockGap),
         ],
+        PaperBlock(
+          children: [
+            LinkRow(label: texts.menuTerms, icon: LucideIcons.fileText, onTap: () => _openSitePage(context, '/terms')),
+            LinkRow(label: texts.menuPrivacy, icon: LucideIcons.shieldCheck, onTap: () => _openSitePage(context, '/privacy')),
+          ],
+        ),
+        const SizedBox(height: PaperSize.blockGap),
         if (kDebugMode) ...[
           PaperBlock(children: [LinkRow(label: 'Design showcase', icon: LucideIcons.lightbulb, onTap: () => context.push('/showcase'))]),
           const SizedBox(height: PaperSize.blockGap),
@@ -88,19 +106,5 @@ class MoreScreen extends ConsumerWidget {
         SecondaryButton(label: texts.commonSignOut, icon: LucideIcons.logOut, onPressed: () => ref.read(accountProvider.notifier).signOut()),
       ],
     );
-  }
-}
-
-/// A section from "More" before its own stage: the frame, the title and the way back.
-class MoreSectionScreen extends ConsumerWidget {
-  const MoreSectionScreen({super.key, required this.section});
-
-  final String section;
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final links = _menuGroups(context.texts, isOwner: true).expand((group) => group);
-    final title = links.where((link) => link.section == section).map((link) => link.label).firstOrNull ?? '';
-    return PaperPage(children: [PaperTopBar(title: title, onBack: () => context.go('/more'))]);
   }
 }

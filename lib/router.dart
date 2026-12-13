@@ -40,6 +40,8 @@ import 'screens/orders/order_card_screen.dart';
 import 'screens/orders/order_form_screen.dart';
 import 'screens/orders/orders_screen.dart';
 import 'screens/payroll/timesheet_screen.dart';
+import 'screens/settings/members_screen.dart';
+import 'screens/settings/settings_screen.dart';
 import 'screens/setup_screen.dart';
 import 'screens/shell.dart';
 import 'screens/showcase_screen.dart';
@@ -363,7 +365,10 @@ final routerProvider = Provider<GoRouter>((ref) {
                       return ChargeWeekScreen(week: isIsoDate(week) ? week : null);
                     },
                   ),
-                  GoRoute(path: ':section', builder: (context, state) => MoreSectionScreen(section: state.pathParameters['section']!)),
+                  GoRoute(path: 'members', builder: (context, state) => const MembersScreen()),
+                  GoRoute(path: 'settings', parentNavigatorKey: _rootKey, builder: (context, state) => const SettingsScreen()),
+                  // An address of the web cabinet with no screen here leads back to the menu.
+                  GoRoute(path: ':section', redirect: (context, state) => '/more'),
                 ],
               ),
             ],

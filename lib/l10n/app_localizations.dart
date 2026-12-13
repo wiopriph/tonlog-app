@@ -3378,11 +3378,23 @@ abstract class AppLocalizations {
   /// **'Timesheet and salary'**
   String get menuPayroll;
 
+  /// No description provided for @menuPrivacy.
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy Policy'**
+  String get menuPrivacy;
+
   /// No description provided for @menuSettings.
   ///
   /// In en, this message translates to:
   /// **'Settings'**
   String get menuSettings;
+
+  /// No description provided for @menuTerms.
+  ///
+  /// In en, this message translates to:
+  /// **'Terms of Service'**
+  String get menuTerms;
 
   /// No description provided for @moneyIdAutoText.
   ///

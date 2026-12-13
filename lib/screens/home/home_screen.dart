@@ -137,7 +137,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
       case TaskKind.timesheet:
         _openPayroll(tasks.timesheetDate ?? today);
       case TaskKind.startMissing || TaskKind.cashMissing:
-        context.go('/more/settings');
+        context.push('/more/settings');
     }
   }
 
