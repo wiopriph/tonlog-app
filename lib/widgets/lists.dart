@@ -36,10 +36,22 @@ enum RecordState { plain, debt, quiet, review }
 
 /// A record in a list: a title and a gray second line on the left, a sum and its state on the right.
 class RecordRow extends StatelessWidget {
-  const RecordRow({super.key, required this.title, this.subtitle, this.value, this.stateText, this.state = RecordState.plain, this.onTap});
+  const RecordRow({
+    super.key,
+    required this.title,
+    this.subtitle,
+    this.value,
+    this.stateText,
+    this.state = RecordState.plain,
+    this.onTap,
+    this.isSubtitleWrapped = false,
+  });
 
   final String title;
   final String? subtitle;
+
+  /// Work details are read in full, like in the web cabinet; other rows cut the line.
+  final bool isSubtitleWrapped;
   final String? value;
   final String? stateText;
   final RecordState state;
@@ -68,7 +80,13 @@ class RecordRow extends StatelessWidget {
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   Text(title, maxLines: 1, overflow: TextOverflow.ellipsis, style: context.text.listTitleStrong),
-                  if (subtitle != null) Text(subtitle!, maxLines: 1, overflow: TextOverflow.ellipsis, style: context.text.note.copyWith(color: colors.muted)),
+                  if (subtitle != null)
+                    Text(
+                      subtitle!,
+                      maxLines: isSubtitleWrapped ? null : 1,
+                      overflow: isSubtitleWrapped ? null : TextOverflow.ellipsis,
+                      style: context.text.note.copyWith(color: colors.muted),
+                    ),
                 ],
               ),
             ),
@@ -243,13 +261,17 @@ enum CellState { empty, filled, review, unconfirmed, confirmedUnpaid, future }
 
 /// One cell of a week row, 44 by 44: hours as '2:50', trips as a number, or a timesheet mark.
 class WeekCell extends StatelessWidget {
-  const WeekCell({super.key, this.text, this.icon, this.state = CellState.empty, this.hasBonus = false, this.onTap});
+  const WeekCell({super.key, this.text, this.icon, this.content, this.state = CellState.empty, this.hasBonus = false, this.onTap, this.label});
 
   final String? text;
   final IconData? icon;
+
+  /// Replaces the text and the icon when a cell holds more than one line.
+  final Widget? content;
   final CellState state;
   final bool hasBonus;
   final VoidCallback? onTap;
+  final String? label;
 
   @override
   Widget build(BuildContext context) {
@@ -272,10 +294,12 @@ class WeekCell extends StatelessWidget {
       CellState.unconfirmed || CellState.future => colors.muted,
       _ => colors.ink,
     };
-    final content = Stack(
+    final inner = Stack(
       children: [
         Center(
-          child: icon != null
+          child: content != null
+              ? IconTheme.merge(data: IconThemeData(color: foreground), child: DefaultTextStyle.merge(style: TextStyle(color: foreground), child: content!))
+              : icon != null
               ? Icon(icon, size: 18, color: foreground)
               : Text(text ?? '', maxLines: 1, style: context.text.numeric(context.text.note).copyWith(color: foreground)),
         ),
@@ -284,6 +308,7 @@ class WeekCell extends StatelessWidget {
     );
     return Tap(
       onTap: state == CellState.future ? null : onTap,
+      label: label,
       radius: PaperSize.fieldRadius,
       child: Center(
         child: Padding(
@@ -294,7 +319,7 @@ class WeekCell extends StatelessWidget {
               width: PaperSize.dayCell - 3,
               height: PaperSize.dayCell - 3,
               decoration: BoxDecoration(color: background, borderRadius: radius, border: frame == null ? null : Border.all(color: frame)),
-              child: content,
+              child: inner,
             ),
           ),
         ),

@@ -110,15 +110,17 @@ class PaperTopBar extends StatelessWidget {
 
 /// The column of a screen: page margins, the width of a phone column on a tablet.
 class PaperPage extends StatelessWidget {
-  const PaperPage({super.key, required this.children, this.onRefresh, this.bottomSpace = 96});
+  const PaperPage({super.key, required this.children, this.onRefresh, this.bottomSpace = 96, this.controller});
 
   final List<Widget> children;
   final Future<void> Function()? onRefresh;
   final double bottomSpace;
+  final ScrollController? controller;
 
   @override
   Widget build(BuildContext context) {
     final list = ListView(
+      controller: controller,
       physics: const AlwaysScrollableScrollPhysics(),
       padding: EdgeInsets.fromLTRB(PaperSize.pagePadding, 4, PaperSize.pagePadding, bottomSpace),
       children: children,
@@ -178,6 +180,21 @@ class SecondaryButton extends StatelessWidget {
       isLoading: isLoading,
       icon: icon,
     );
+  }
+}
+
+/// The button of an action that cannot be undone, such as a delete in a confirmation window.
+class DangerButton extends StatelessWidget {
+  const DangerButton({super.key, required this.label, required this.onPressed, this.isLoading = false});
+
+  final String label;
+  final VoidCallback? onPressed;
+  final bool isLoading;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = context.colors;
+    return _ButtonShape(label: label, onPressed: onPressed, background: colors.danger, foreground: colors.card, isLoading: isLoading);
   }
 }
 
@@ -368,6 +385,22 @@ class ActionBar extends StatelessWidget {
           ),
         ),
       ),
+    );
+  }
+}
+
+/// The save bar of a form screen: lifts with the keyboard so the buttons stay in reach.
+class KeyboardActionBar extends StatelessWidget {
+  const KeyboardActionBar({super.key, required this.children, this.top});
+
+  final List<Widget> children;
+  final Widget? top;
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: EdgeInsets.only(bottom: MediaQuery.viewInsetsOf(context).bottom),
+      child: ActionBar(top: top, children: children),
     );
   }
 }

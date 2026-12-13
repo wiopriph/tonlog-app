@@ -12,13 +12,6 @@ class HomeScreen extends StatelessWidget {
   Widget build(BuildContext context) => PaperPage(children: [PaperTopBar(title: context.texts.homeTitle)]);
 }
 
-class WorkScreen extends StatelessWidget {
-  const WorkScreen({super.key});
-
-  @override
-  Widget build(BuildContext context) => PaperPage(children: [PaperTopBar(title: context.texts.workIndexTitle)]);
-}
-
 class ExpensesScreen extends StatelessWidget {
   const ExpensesScreen({super.key});
 

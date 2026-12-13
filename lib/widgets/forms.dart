@@ -81,12 +81,14 @@ class PlainField extends StatelessWidget {
     this.textCapitalization = TextCapitalization.sentences,
     this.onChanged,
     this.autofillHints,
+    this.maxLength,
   });
 
   final TextEditingController controller;
   final String? placeholder;
   final TextInputType? keyboardType;
   final int? maxLines;
+  final int? maxLength;
   final bool isAmount;
   final TextCapitalization textCapitalization;
   final ValueChanged<String>? onChanged;
@@ -104,6 +106,7 @@ class PlainField extends StatelessWidget {
       minLines: 1,
       textCapitalization: textCapitalization,
       autofillHints: autofillHints,
+      inputFormatters: [if (maxLength != null) LengthLimitingTextInputFormatter(maxLength)],
       style: style.copyWith(color: colors.ink),
       decoration: InputDecoration(
         isCollapsed: true,

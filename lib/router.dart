@@ -5,15 +5,22 @@ import 'package:material_ui/material_ui.dart';
 
 import 'data/account.dart';
 import 'data/version.dart';
+import 'logic/dates.dart';
+import 'logic/equipment.dart';
 import 'screens/auth/login_screen.dart';
 import 'screens/auth/reset_password_screen.dart';
 import 'screens/auth/signup_screen.dart';
+import 'screens/equipment/equipment_card_screen.dart';
+import 'screens/equipment/equipment_form_screen.dart';
+import 'screens/equipment/equipment_list_screen.dart';
 import 'screens/more_screen.dart';
 import 'screens/section_screens.dart';
 import 'screens/setup_screen.dart';
 import 'screens/shell.dart';
 import 'screens/showcase_screen.dart';
 import 'screens/status_screens.dart';
+import 'screens/work/work_entry_form_screen.dart';
+import 'screens/work/work_screen.dart';
 
 class _RouterRefresh extends ChangeNotifier {
   void notify() => notifyListeners();
@@ -76,7 +83,34 @@ final routerProvider = Provider<GoRouter>((ref) {
         builder: (context, state, navigationShell) => AppShell(navigationShell: navigationShell),
         branches: [
           StatefulShellBranch(routes: [GoRoute(path: '/home', builder: (context, state) => const HomeScreen())]),
-          StatefulShellBranch(routes: [GoRoute(path: '/work', builder: (context, state) => const WorkScreen())]),
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: '/work',
+                builder: (context, state) => const WorkScreen(),
+                routes: [
+                  // Entry screens cover the bottom bar: the save bar takes its place.
+                  GoRoute(
+                    path: 'new',
+                    parentNavigatorKey: _rootKey,
+                    builder: (context, state) {
+                      final query = state.uri.queryParameters;
+                      return WorkEntryFormScreen(
+                        initialDate: isIsoDate(query['date']) ? query['date'] : null,
+                        initialEquipmentId: query['equipment'],
+                        initialOrderId: query['order'],
+                      );
+                    },
+                  ),
+                  GoRoute(
+                    path: 'entry/:id',
+                    parentNavigatorKey: _rootKey,
+                    builder: (context, state) => WorkEntryEditScreen(entryId: state.pathParameters['id']!),
+                  ),
+                ],
+              ),
+            ],
+          ),
           StatefulShellBranch(routes: [GoRoute(path: '/expenses', builder: (context, state) => const ExpensesScreen())]),
           StatefulShellBranch(routes: [GoRoute(path: '/money', builder: (context, state) => const MoneyScreen())]),
           StatefulShellBranch(
@@ -85,6 +119,26 @@ final routerProvider = Provider<GoRouter>((ref) {
                 path: '/more',
                 builder: (context, state) => const MoreScreen(),
                 routes: [
+                  GoRoute(
+                    path: 'equipment',
+                    builder: (context, state) => const EquipmentListScreen(),
+                    routes: [
+                      GoRoute(path: 'new', parentNavigatorKey: _rootKey, builder: (context, state) => const EquipmentFormScreen()),
+                      GoRoute(
+                        path: ':id',
+                        builder: (context, state) => EquipmentCardScreen(machineId: state.pathParameters['id']!),
+                        routes: [
+                          GoRoute(
+                            path: 'edit',
+                            parentNavigatorKey: _rootKey,
+                            // The card passes the machine it shows; without it there is nothing to edit.
+                            redirect: (context, state) => state.extra is Equipment ? null : '/more/equipment/${state.pathParameters['id']}',
+                            builder: (context, state) => EquipmentFormScreen(machine: state.extra! as Equipment),
+                          ),
+                        ],
+                      ),
+                    ],
+                  ),
                   GoRoute(path: ':section', builder: (context, state) => MoreSectionScreen(section: state.pathParameters['section']!)),
                 ],
               ),
