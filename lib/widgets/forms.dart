@@ -421,6 +421,28 @@ class _SwitchLine extends StatelessWidget {
   }
 }
 
+/// A tick box of a list: ink when on. The row around it takes the press.
+class CheckMark extends StatelessWidget {
+  const CheckMark({super.key, required this.isOn});
+
+  final bool isOn;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = context.colors;
+    return Container(
+      width: 22,
+      height: 22,
+      decoration: BoxDecoration(
+        color: isOn ? colors.ink : colors.card,
+        border: Border.all(color: isOn ? colors.ink : colors.faint, width: 1.5),
+        borderRadius: BorderRadius.circular(6),
+      ),
+      child: isOn ? Icon(LucideIcons.check, size: 16, color: colors.card) : null,
+    );
+  }
+}
+
 /// A rarely used field: one row that opens the control under it. A field that already has text starts open.
 class CollapseRow extends StatefulWidget {
   const CollapseRow({super.key, required this.label, required this.child, this.hasValue = false});

@@ -563,6 +563,10 @@ class _WorkEntryFormScreenState extends ConsumerState<WorkEntryFormScreen> {
                         children: [
                           Text(texts.workEntryFormChargedTitle, style: context.text.listTitleStrong),
                           Text(texts.workEntryFormChargedText, style: context.text.note.copyWith(color: colors.muted)),
+                          Transform.translate(
+                            offset: const Offset(-4, 0),
+                            child: LinkText(label: texts.workEntryFormOpenCharge, onTap: () => context.push('/more/charges/entry/${entry?.chargeId}')),
+                          ),
                         ],
                       ),
                     ),

@@ -6,21 +6,27 @@ import 'package:material_ui/material_ui.dart';
 import '../../data/account.dart';
 import '../../data/changes.dart';
 import '../../data/money.dart';
+import '../../data/orders.dart';
 import '../../data/payments.dart';
 import '../../data/work.dart';
 import '../../l10n/l10n.dart';
 import '../../logic/equipment.dart';
 import '../../logic/expenses.dart';
 import '../../logic/formats.dart';
+import '../../logic/order_format.dart';
+import '../../logic/orders.dart';
 import '../../logic/payments.dart';
 import '../../theme/paper.dart';
 import '../../widgets/paper.dart';
+import '../charges/charge_list.dart';
 import '../expenses/expense_list.dart';
 import '../money/payment_list.dart';
+import '../orders/order_form_screen.dart';
+import '../orders/order_row.dart';
 
 const _recentLimit = 20;
 
-/// The card of a contact for reading: debts in both directions, the fields, purchases and payments.
+/// The card of a contact for reading: debts in both directions, the fields, orders with charges, purchases and payments.
 class ContactCardScreen extends ConsumerStatefulWidget {
   const ContactCardScreen({super.key, required this.contactId});
 
@@ -36,6 +42,9 @@ class _ContactCardScreenState extends ConsumerState<ContactCardScreen> {
   List<Equipment> _machines = const [];
   List<Expense> _purchases = const [];
   List<Payment> _payments = const [];
+  List<Order> _orders = const [];
+  Map<String, OrderBalance> _orderBalances = const {};
+  List<Charge> _charges = const [];
   bool _hasLoaded = false;
   bool _hasFailed = false;
 
@@ -47,14 +56,18 @@ class _ContactCardScreenState extends ConsumerState<ContactCardScreen> {
 
   Future<void> _load() async {
     final data = ref.read(paymentsDataProvider);
+    final ordersData = ref.read(ordersDataProvider);
     final startDate = ref.read(accountProvider).value?.company?.trackingStartOn;
     try {
-      final (contact, balance, machines, purchases, payments) = await (
+      final (contact, balance, machines, purchases, payments, orders, orderBalances, charges) = await (
         data.contact(widget.contactId),
         data.contactBalance(widget.contactId),
         ref.read(workDataProvider).machines(),
         data.contactPurchases(widget.contactId),
         data.contactPayments(widget.contactId, startDate: startDate),
+        ordersData.orders(contactId: widget.contactId),
+        ordersData.balances(contactId: widget.contactId),
+        ordersData.chargesOf(contactId: widget.contactId, startDate: startDate),
       ).wait;
       if (mounted) {
         setState(() {
@@ -63,6 +76,9 @@ class _ContactCardScreenState extends ConsumerState<ContactCardScreen> {
           _machines = machines;
           _purchases = purchases;
           _payments = payments;
+          _orders = orders;
+          _orderBalances = orderBalances;
+          _charges = charges;
           _hasLoaded = true;
           _hasFailed = false;
         });
@@ -75,6 +91,14 @@ class _ContactCardScreenState extends ConsumerState<ContactCardScreen> {
   }
 
   void _back() => context.canPop() ? context.pop() : context.go('/more/contacts');
+
+  Future<void> _addOrder() async {
+    final result = await context.push<OrderFormResult>('/more/orders/new?contact=${widget.contactId}');
+    final saved = result?.order;
+    if (saved != null && mounted) {
+      context.push('/more/orders/${saved.id}');
+    }
+  }
 
   Future<void> _edit() async {
     final saved = await context.push<Contact>('/more/contacts/${widget.contactId}/edit', extra: _contact);
@@ -210,6 +234,47 @@ class _ContactCardScreenState extends ConsumerState<ContactCardScreen> {
           ],
           onFill: _edit,
         ),
+        SectionHead(title: texts.contactsIdOrdersTitle, onAdd: contact.isArchived ? null : _addOrder),
+        if (_orders.isNotEmpty)
+          PaperBlock(
+            children: [
+              for (final order in _orders)
+                Builder(
+                  builder: (context) {
+                    final price = order.unitPriceMinor;
+                    final debt = _orderBalances[order.id]?.balanceMinor ?? 0;
+                    return OrderRow(
+                      title: order.title,
+                      lines: [
+                        [
+                          formatRate(texts, order.pricingMethod, price == null || price == 0 ? null : money.format(price)),
+                          if (order.isCompleted) texts.ordersCompleted,
+                        ].join(' · '),
+                      ],
+                      amount: debt == 0 ? null : money.format(debt.abs()),
+                      amountLabel: debt > 0 ? texts.contactsIdOrderOwes : texts.contactsIdOrderAdvance,
+                      onTap: () => context.push('/more/orders/${order.id}'),
+                    );
+                  },
+                ),
+            ],
+          )
+        else
+          EmptyLine(text: texts.contactsIdNoOrders),
+        if (_charges.isNotEmpty) ...[
+          SectionHead(title: texts.contactsIdChargesTitle),
+          ChargeList(
+            charges: _charges.take(_recentLimit).toList(),
+            machines: _machines,
+            orders: _orders,
+            onOpen: (charge) => context.push('/more/charges/entry/${charge.id}'),
+          ),
+          if (_charges.length > _recentLimit)
+            Padding(
+              padding: const EdgeInsets.fromLTRB(4, 6, 4, 0),
+              child: Text(texts.contactsIdRecentOnly('$_recentLimit'), style: noteStyle),
+            ),
+        ],
         SectionHead(
           title: texts.contactsIdPurchases,
           onAdd: contact.isArchived ? null : () => context.push('/expenses/new?contact=${contact.id}'),

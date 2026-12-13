@@ -117,6 +117,37 @@ class DateField extends StatelessWidget {
   }
 }
 
+/// The shown week with arrows and a way back to the current one; a later week than the current is not offered.
+class WeekNav extends StatelessWidget {
+  const WeekNav({super.key, required this.period, required this.onChanged});
+
+  final Period period;
+  final ValueChanged<String> onChanged;
+
+  @override
+  Widget build(BuildContext context) {
+    final texts = context.texts;
+    final colors = context.colors;
+    return SizedBox(
+      height: PaperSize.minTap,
+      child: Row(
+        children: [
+          const SizedBox(width: 4),
+          Expanded(child: Text(period.label(context.localeCode), maxLines: 1, overflow: TextOverflow.ellipsis, style: context.text.listTitleStrong)),
+          if (!period.isCurrent) LinkText(label: texts.periodThisWeek, onTap: () => onChanged(period.current().from)),
+          Tap(onTap: () => onChanged(period.shifted(-1).from), label: texts.periodPrevious, minSize: 36, child: const Icon(LucideIcons.chevronLeft, size: 20)),
+          Tap(
+            onTap: period.isCurrent ? null : () => onChanged(period.shifted(1).from),
+            label: texts.periodNext,
+            minSize: 36,
+            child: Icon(LucideIcons.chevronRight, size: 20, color: period.isCurrent ? colors.faint : colors.ink),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
 /// Week or month switch with arrows in one row, and a way back to the current period under it.
 class PeriodNav extends StatelessWidget {
   const PeriodNav({super.key, required this.period, required this.onChanged});

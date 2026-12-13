@@ -404,10 +404,13 @@ class WeekRow extends StatelessWidget {
 
 /// The fields of a card for reading: only the filled ones; the empty ones are named in one row that leads to the form.
 class CardFields extends StatelessWidget {
-  const CardFields({super.key, required this.rows, required this.onFill});
+  const CardFields({super.key, required this.rows, required this.onFill, this.onOpen = const {}});
 
   final List<({String label, String? value, bool isQuiet})> rows;
   final VoidCallback onFill;
+
+  /// Rows that lead to another card, by their label.
+  final Map<String, VoidCallback> onOpen;
 
   @override
   Widget build(BuildContext context) {
@@ -426,16 +429,20 @@ class CardFields extends StatelessWidget {
     return PaperBlock(
       children: [
         for (final row in filledRows)
-          ConstrainedBox(
-            constraints: const BoxConstraints(minHeight: PaperSize.row),
-            child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-              child: Row(
-                children: [
-                  SizedBox(width: PaperSize.labelWidth, child: Text(row.label, style: context.text.label.copyWith(color: colors.muted))),
-                  const SizedBox(width: 8),
-                  Expanded(child: Text(row.value!, style: context.text.value)),
-                ],
+          _LinkedRow(
+            onTap: onOpen[row.label],
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(minHeight: PaperSize.row),
+              child: Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                child: Row(
+                  children: [
+                    SizedBox(width: PaperSize.labelWidth, child: Text(row.label, style: context.text.label.copyWith(color: colors.muted))),
+                    const SizedBox(width: 8),
+                    Expanded(child: Text(row.value!, style: context.text.value)),
+                    if (onOpen.containsKey(row.label)) Icon(LucideIcons.chevronRight, size: 18, color: colors.faint),
+                  ],
+                ),
               ),
             ),
           ),
@@ -459,6 +466,17 @@ class CardFields extends StatelessWidget {
       ],
     );
   }
+}
+
+// A plain row is not a button for a screen reader; only a row with a link is.
+class _LinkedRow extends StatelessWidget {
+  const _LinkedRow({required this.onTap, required this.child});
+
+  final VoidCallback? onTap;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) => onTap == null ? child : Tap(onTap: onTap, minSize: 0, child: child);
 }
 
 /// Four numbers of a period in two rows of two: the name above, the value under it.

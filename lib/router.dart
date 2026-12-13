@@ -13,6 +13,9 @@ import 'logic/payroll.dart';
 import 'screens/auth/login_screen.dart';
 import 'screens/auth/reset_password_screen.dart';
 import 'screens/auth/signup_screen.dart';
+import 'screens/charges/charge_form_screen.dart';
+import 'screens/charges/charge_week_screen.dart';
+import 'screens/charges/charges_screen.dart';
 import 'screens/contacts/contact_card_screen.dart';
 import 'screens/contacts/contact_form_screen.dart';
 import 'screens/contacts/contacts_screen.dart';
@@ -31,6 +34,9 @@ import 'screens/money/debts_screen.dart';
 import 'screens/money/money_screen.dart';
 import 'screens/money/payment_form_screen.dart';
 import 'screens/more_screen.dart';
+import 'screens/orders/order_card_screen.dart';
+import 'screens/orders/order_form_screen.dart';
+import 'screens/orders/orders_screen.dart';
 import 'screens/payroll/timesheet_screen.dart';
 import 'screens/section_screens.dart';
 import 'screens/setup_screen.dart';
@@ -294,6 +300,60 @@ final routerProvider = Provider<GoRouter>((ref) {
                         ],
                       ),
                     ],
+                  ),
+                  GoRoute(
+                    path: 'orders',
+                    builder: (context, state) => const OrdersScreen(),
+                    routes: [
+                      GoRoute(
+                        path: 'new',
+                        parentNavigatorKey: _rootKey,
+                        builder: (context, state) => OrderFormScreen(initialContactId: state.uri.queryParameters['contact']),
+                      ),
+                      GoRoute(
+                        path: ':id',
+                        builder: (context, state) => OrderCardScreen(orderId: state.pathParameters['id']!),
+                        routes: [
+                          GoRoute(
+                            path: 'edit',
+                            parentNavigatorKey: _rootKey,
+                            redirect: (context, state) => state.extra is OrderEdit ? null : '/more/orders/${state.pathParameters['id']}',
+                            builder: (context, state) => OrderFormScreen(edit: state.extra! as OrderEdit),
+                          ),
+                        ],
+                      ),
+                    ],
+                  ),
+                  GoRoute(
+                    path: 'charges',
+                    builder: (context, state) => const ChargesScreen(),
+                    routes: [
+                      GoRoute(
+                        path: 'new',
+                        parentNavigatorKey: _rootKey,
+                        builder: (context, state) {
+                          final query = state.uri.queryParameters;
+                          return ChargeNewScreen(
+                            orderId: query['order'],
+                            equipmentId: query['equipment'],
+                            from: isIsoDate(query['from']) ? query['from'] : null,
+                            to: isIsoDate(query['to']) ? query['to'] : null,
+                          );
+                        },
+                      ),
+                      GoRoute(
+                        path: 'entry/:id',
+                        parentNavigatorKey: _rootKey,
+                        builder: (context, state) => ChargeEditScreen(chargeId: state.pathParameters['id']!),
+                      ),
+                    ],
+                  ),
+                  GoRoute(
+                    path: 'charges-week',
+                    builder: (context, state) {
+                      final week = state.uri.queryParameters['week'];
+                      return ChargeWeekScreen(week: isIsoDate(week) ? week : null);
+                    },
                   ),
                   GoRoute(path: ':section', builder: (context, state) => MoreSectionScreen(section: state.pathParameters['section']!)),
                 ],

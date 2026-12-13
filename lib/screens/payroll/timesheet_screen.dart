@@ -160,28 +160,6 @@ class _TimesheetScreenState extends ConsumerState<TimesheetScreen> {
     return '${employee.name}, $day: $state';
   }
 
-  Widget _weekNav(Period period) {
-    final texts = context.texts;
-    final colors = context.colors;
-    return SizedBox(
-      height: PaperSize.minTap,
-      child: Row(
-        children: [
-          const SizedBox(width: 4),
-          Expanded(child: Text(period.label(context.localeCode), maxLines: 1, overflow: TextOverflow.ellipsis, style: context.text.listTitleStrong)),
-          if (!period.isCurrent) LinkText(label: texts.periodThisWeek, onTap: () => _showWeek(period.current().from)),
-          Tap(onTap: () => _showWeek(period.shifted(-1).from), label: texts.periodPrevious, minSize: 36, child: const Icon(LucideIcons.chevronLeft, size: 20)),
-          Tap(
-            onTap: period.isCurrent ? null : () => _showWeek(period.shifted(1).from),
-            label: texts.periodNext,
-            minSize: 36,
-            child: Icon(LucideIcons.chevronRight, size: 20, color: period.isCurrent ? colors.faint : colors.ink),
-          ),
-        ],
-      ),
-    );
-  }
-
   Widget _dayHeads(List<String> dates, String today) {
     final colors = context.colors;
     final locale = context.localeCode;
@@ -259,7 +237,7 @@ class _TimesheetScreenState extends ConsumerState<TimesheetScreen> {
           onBack: () => context.go('/more'),
           trailing: LinkText(label: texts.payrollIndexEmployees, onTap: () => context.go('/more/employees')),
         ),
-        _weekNav(period),
+        WeekNav(period: period, onChanged: _showWeek),
         if (_hasFailed)
           LoadFailed(onRetry: _load)
         else if (employees == null)
