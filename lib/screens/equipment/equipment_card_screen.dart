@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../data/changes.dart';
 import '../../data/work.dart';
 import '../../l10n/l10n.dart';
 import '../../logic/equipment.dart';
@@ -10,6 +11,7 @@ import '../../logic/formats.dart';
 import '../../theme/paper.dart';
 import '../../widgets/paper.dart';
 import '../work/work_entry_list.dart';
+import 'equipment_costs.dart';
 
 /// The card of a machine for reading: its fields and recent work. The fields are changed on the form screen.
 class EquipmentCardScreen extends ConsumerStatefulWidget {
@@ -69,7 +71,7 @@ class _EquipmentCardScreenState extends ConsumerState<EquipmentCardScreen> {
     final texts = context.texts;
     final colors = context.colors;
     final machine = _machine;
-    ref.listen(workChangesProvider, (_, _) => _load());
+    ref.listen(dataChangesProvider, (_, _) => _load());
     void back() => context.canPop() ? context.pop() : context.go('/more/equipment');
     if (machine == null) {
       return PaperPage(
@@ -126,6 +128,7 @@ class _EquipmentCardScreenState extends ConsumerState<EquipmentCardScreen> {
           ],
           onFill: _edit,
         ),
+        EquipmentCosts(machine: machine),
         SectionHead(title: texts.equipmentIdRecentWork, onAdd: machine.isArchived ? null : () => _openWork('/work/new?equipment=${machine.id}')),
         if (_recentEntries.isNotEmpty)
           WorkEntryList(entries: _recentEntries, isDateShown: true, onOpen: (entry) => _openWork('/work/entry/${entry.id}'))

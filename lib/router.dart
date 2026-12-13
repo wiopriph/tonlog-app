@@ -7,12 +7,18 @@ import 'data/account.dart';
 import 'data/version.dart';
 import 'logic/dates.dart';
 import 'logic/equipment.dart';
+import 'logic/expenses.dart';
 import 'screens/auth/login_screen.dart';
 import 'screens/auth/reset_password_screen.dart';
 import 'screens/auth/signup_screen.dart';
 import 'screens/equipment/equipment_card_screen.dart';
 import 'screens/equipment/equipment_form_screen.dart';
 import 'screens/equipment/equipment_list_screen.dart';
+import 'screens/expenses/expense_form_screen.dart';
+import 'screens/expenses/expenses_screen.dart';
+import 'screens/repairs/repair_card_screen.dart';
+import 'screens/repairs/repair_form_screen.dart';
+import 'screens/repairs/repairs_screen.dart';
 import 'screens/more_screen.dart';
 import 'screens/section_screens.dart';
 import 'screens/setup_screen.dart';
@@ -111,7 +117,58 @@ final routerProvider = Provider<GoRouter>((ref) {
               ),
             ],
           ),
-          StatefulShellBranch(routes: [GoRoute(path: '/expenses', builder: (context, state) => const ExpensesScreen())]),
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: '/expenses',
+                builder: (context, state) => const ExpensesScreen(),
+                routes: [
+                  GoRoute(
+                    path: 'new',
+                    parentNavigatorKey: _rootKey,
+                    builder: (context, state) {
+                      final query = state.uri.queryParameters;
+                      return ExpenseFormScreen(
+                        initialDate: isIsoDate(query['date']) ? query['date'] : null,
+                        initialEquipmentId: query['equipment'],
+                        initialRepairId: query['repair'],
+                        initialContactId: query['contact'],
+                      );
+                    },
+                  ),
+                  GoRoute(
+                    path: 'entry/:id',
+                    parentNavigatorKey: _rootKey,
+                    builder: (context, state) => ExpenseEditScreen(expenseId: state.pathParameters['id']!),
+                  ),
+                  GoRoute(
+                    path: 'repairs',
+                    builder: (context, state) => const RepairsScreen(),
+                    routes: [
+                      GoRoute(
+                        path: 'new',
+                        parentNavigatorKey: _rootKey,
+                        builder: (context, state) => RepairFormScreen(initialEquipmentId: state.uri.queryParameters['equipment']),
+                      ),
+                      GoRoute(
+                        path: ':id',
+                        builder: (context, state) => RepairCardScreen(repairId: state.pathParameters['id']!),
+                        routes: [
+                          GoRoute(
+                            path: 'edit',
+                            parentNavigatorKey: _rootKey,
+                            // The card passes the repair it shows; without it there is nothing to edit.
+                            redirect: (context, state) => state.extra is Repair ? null : '/expenses/repairs/${state.pathParameters['id']}',
+                            builder: (context, state) => RepairFormScreen(repair: state.extra! as Repair),
+                          ),
+                        ],
+                      ),
+                    ],
+                  ),
+                ],
+              ),
+            ],
+          ),
           StatefulShellBranch(routes: [GoRoute(path: '/money', builder: (context, state) => const MoneyScreen())]),
           StatefulShellBranch(
             routes: [

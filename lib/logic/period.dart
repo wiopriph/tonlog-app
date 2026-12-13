@@ -23,6 +23,9 @@ class Period {
 
   Period current() => Period(mode: mode, today: today);
 
+  /// The same kind of period around another day.
+  Period shiftedTo(String isoDate) => Period(mode: mode, today: today, anchor: isoDate);
+
   // Switching keeps the period in view: the month of the shown week, or the first week of the shown month.
   Period withMode(PeriodMode nextMode) => Period(mode: nextMode, today: today, anchor: isCurrent ? null : from);
 

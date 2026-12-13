@@ -36,6 +36,15 @@ class AppLocalizationsRu extends AppLocalizations {
   String get appDateFieldYesterday => 'Вчера';
 
   @override
+  String get appFilesCamera => 'Камера';
+
+  @override
+  String get appFilesPdf => 'Файл PDF';
+
+  @override
+  String get appFilesPhotos => 'Галерея';
+
+  @override
   String get appLoadFailed =>
       'Не удалось загрузить данные. Проверьте соединение и попробуйте еще раз.';
 

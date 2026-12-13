@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../data/changes.dart';
 import '../../data/work.dart';
 import '../../l10n/l10n.dart';
 import '../../logic/equipment.dart';
@@ -77,7 +78,7 @@ class _EquipmentListScreenState extends ConsumerState<EquipmentListScreen> {
     final texts = context.texts;
     final colors = context.colors;
     final machines = _machines;
-    ref.listen(workChangesProvider, (_, _) => _load());
+    ref.listen(dataChangesProvider, (_, _) => _load());
     final archivedCount = machines?.where((machine) => machine.isArchived).length ?? 0;
     final visibleMachines = [
       for (final machine in machines ?? const <Equipment>[])

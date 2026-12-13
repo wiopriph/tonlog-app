@@ -5,6 +5,7 @@ import '../logic/dates.dart';
 import '../logic/equipment.dart';
 import '../logic/work_time.dart';
 import 'account.dart';
+import 'changes.dart';
 
 /// An order as the work form needs it: the name, the place and whether it is still active.
 class OrderOption {
@@ -27,18 +28,8 @@ class OrderOption {
 
 typedef RepeatResult = ({int copied, String? sourceDate});
 
-/// Grows after every saved change, so open screens of other tabs reload instead of showing old rows.
-class WorkChanges extends Notifier<int> {
-  @override
-  int build() => 0;
-
-  void mark() => state += 1;
-}
-
-final workChangesProvider = NotifierProvider<WorkChanges, int>(WorkChanges.new);
-
 final workDataProvider = Provider<WorkData>((ref) {
-  return WorkData(ref.watch(supabaseProvider), onChanged: () => ref.read(workChangesProvider.notifier).mark());
+  return WorkData(ref.watch(supabaseProvider), onChanged: () => ref.read(dataChangesProvider.notifier).mark());
 });
 
 /// Machines and work entries: the same requests as the web cabinet makes.

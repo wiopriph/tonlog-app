@@ -36,6 +36,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get appDateFieldYesterday => 'Yesterday';
 
   @override
+  String get appFilesCamera => 'Camera';
+
+  @override
+  String get appFilesPdf => 'PDF file';
+
+  @override
+  String get appFilesPhotos => 'Photos';
+
+  @override
   String get appLoadFailed =>
       'Could not load the data. Check the connection and try again.';
 

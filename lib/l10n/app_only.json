@@ -23,5 +23,20 @@
     "en": "Try again",
     "th": "ลองอีกครั้ง",
     "ru": "Повторить"
+  },
+  "appFilesCamera": {
+    "en": "Camera",
+    "th": "กล้อง",
+    "ru": "Камера"
+  },
+  "appFilesPhotos": {
+    "en": "Photos",
+    "th": "รูปภาพ",
+    "ru": "Галерея"
+  },
+  "appFilesPdf": {
+    "en": "PDF file",
+    "th": "ไฟล์ PDF",
+    "ru": "Файл PDF"
   }
 }

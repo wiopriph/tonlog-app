@@ -1,4 +1,3 @@
-import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
@@ -398,39 +397,6 @@ class _WorkEntryFormScreenState extends ConsumerState<WorkEntryFormScreen> {
     }
   }
 
-  Widget _shortNumber(TextEditingController controller, {required int maxLength, required String label}) {
-    final colors = context.colors;
-    OutlineInputBorder frame(Color color) {
-      return OutlineInputBorder(
-        borderRadius: BorderRadius.circular(PaperSize.fieldRadius),
-        borderSide: BorderSide(color: color),
-      );
-    }
-
-    return Semantics(
-      label: label,
-      child: SizedBox(
-        width: 64,
-        height: 40,
-        child: TextField(
-          controller: controller,
-          textAlign: TextAlign.center,
-          keyboardType: TextInputType.number,
-          inputFormatters: [FilteringTextInputFormatter.digitsOnly, LengthLimitingTextInputFormatter(maxLength)],
-          style: context.text.numeric(context.text.value).copyWith(color: colors.ink),
-          decoration: InputDecoration(
-            isDense: true,
-            filled: true,
-            fillColor: colors.paper,
-            contentPadding: const EdgeInsets.symmetric(horizontal: 4, vertical: 9),
-            enabledBorder: frame(colors.line),
-            focusedBorder: frame(colors.ink),
-          ),
-        ),
-      ),
-    );
-  }
-
   Widget _intervalsField() {
     final texts = context.texts;
     final colors = context.colors;
@@ -495,12 +461,12 @@ class _WorkEntryFormScreenState extends ConsumerState<WorkEntryFormScreen> {
               error: _errors['total'],
               child: Row(
                 children: [
-                  _shortNumber(_hours, maxLength: 2, label: texts.workEntryFormHours),
+                  ShortField(controller: _hours, maxLength: 2, label: texts.workEntryFormHours),
                   Padding(
                     padding: const EdgeInsets.symmetric(horizontal: 8),
                     child: Text(texts.workEntryFormHours, style: suffix),
                   ),
-                  _shortNumber(_minutes, maxLength: 2, label: texts.workEntryFormMinutes),
+                  ShortField(controller: _minutes, maxLength: 2, label: texts.workEntryFormMinutes),
                   Padding(
                     padding: const EdgeInsets.only(left: 8),
                     child: Text(texts.workEntryFormMinutes, style: suffix),
@@ -521,7 +487,7 @@ class _WorkEntryFormScreenState extends ConsumerState<WorkEntryFormScreen> {
           error: _errors['tripCount'],
           child: Row(
             children: [
-              _shortNumber(_tripCount, maxLength: 3, label: texts.workEntryFormTrips),
+              ShortField(controller: _tripCount, maxLength: 3, label: texts.workEntryFormTrips),
               Padding(
                 padding: const EdgeInsets.only(left: 8),
                 child: Text(texts.workEntryFormTripsSuffix, style: suffix),

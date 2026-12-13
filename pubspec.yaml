@@ -47,6 +47,9 @@ dependencies:
   flutter_timezone: ^5.1.1
   flutter_localizations:
     sdk: flutter
+  image_picker: ^1.2.4
+  file_picker: ^13.6.1
+  uuid: ^4.7.0
 
 dev_dependencies:
   flutter_test:

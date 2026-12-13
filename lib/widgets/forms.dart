@@ -119,6 +119,51 @@ class PlainField extends StatelessWidget {
   }
 }
 
+/// A short framed field for a number inside a form row: hours, trips, liters.
+class ShortField extends StatelessWidget {
+  const ShortField({super.key, required this.controller, required this.label, this.maxLength, this.isDecimal = false, this.width = 64});
+
+  final TextEditingController controller;
+  final String label;
+  final int? maxLength;
+  final bool isDecimal;
+  final double width;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = context.colors;
+    OutlineInputBorder frame(Color color) {
+      return OutlineInputBorder(borderRadius: BorderRadius.circular(PaperSize.fieldRadius), borderSide: BorderSide(color: color));
+    }
+
+    return Semantics(
+      label: label,
+      child: SizedBox(
+        width: width,
+        height: 40,
+        child: TextField(
+          controller: controller,
+          textAlign: TextAlign.center,
+          keyboardType: isDecimal ? const TextInputType.numberWithOptions(decimal: true) : TextInputType.number,
+          inputFormatters: [
+            if (!isDecimal) FilteringTextInputFormatter.digitsOnly,
+            if (maxLength != null) LengthLimitingTextInputFormatter(maxLength),
+          ],
+          style: context.text.numeric(context.text.value).copyWith(color: colors.ink),
+          decoration: InputDecoration(
+            isDense: true,
+            filled: true,
+            fillColor: colors.paper,
+            contentPadding: const EdgeInsets.symmetric(horizontal: 4, vertical: 9),
+            enabledBorder: frame(colors.line),
+            focusedBorder: frame(colors.ink),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
 /// A framed field of the sign-in screens: the label stands above it.
 class FramedField extends StatelessWidget {
   const FramedField({

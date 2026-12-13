@@ -4,6 +4,7 @@ import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../data/account.dart';
+import '../../data/changes.dart';
 import '../../data/work.dart';
 import '../../l10n/l10n.dart';
 import '../../logic/dates.dart';
@@ -405,7 +406,7 @@ class _WorkScreenState extends ConsumerState<WorkScreen> {
                 return WeekRow(
                   title: machine.name,
                   total: total.isEmpty ? '-' : total,
-                  onTitleTap: () => context.push('/more/equipment/${machine.id}'),
+                  onTitleTap: () => context.go('/more/equipment/${machine.id}'),
                   cells: [
                     for (final day in days)
                       Builder(
@@ -446,7 +447,7 @@ class _WorkScreenState extends ConsumerState<WorkScreen> {
   Widget build(BuildContext context) {
     final texts = context.texts;
     ref.watch(accountProvider);
-    ref.listen(workChangesProvider, (_, _) => _load());
+    ref.listen(dataChangesProvider, (_, _) => _load());
     final hasRows = weekMachines(_machines, _entries).isNotEmpty;
     return Scaffold(
       backgroundColor: Colors.transparent,

@@ -148,6 +148,24 @@ abstract class AppLocalizations {
   /// **'Yesterday'**
   String get appDateFieldYesterday;
 
+  /// No description provided for @appFilesCamera.
+  ///
+  /// In en, this message translates to:
+  /// **'Camera'**
+  String get appFilesCamera;
+
+  /// No description provided for @appFilesPdf.
+  ///
+  /// In en, this message translates to:
+  /// **'PDF file'**
+  String get appFilesPdf;
+
+  /// No description provided for @appFilesPhotos.
+  ///
+  /// In en, this message translates to:
+  /// **'Photos'**
+  String get appFilesPhotos;
+
   /// No description provided for @appLoadFailed.
   ///
   /// In en, this message translates to:

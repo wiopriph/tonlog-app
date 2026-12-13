@@ -36,6 +36,15 @@ class AppLocalizationsTh extends AppLocalizations {
   String get appDateFieldYesterday => 'เมื่อวาน';
 
   @override
+  String get appFilesCamera => 'กล้อง';
+
+  @override
+  String get appFilesPdf => 'ไฟล์ PDF';
+
+  @override
+  String get appFilesPhotos => 'รูปภาพ';
+
+  @override
   String get appLoadFailed =>
       'โหลดข้อมูลไม่ได้ ตรวจสอบการเชื่อมต่อแล้วลองอีกครั้ง';
 
