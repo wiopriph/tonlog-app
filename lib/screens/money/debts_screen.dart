@@ -104,8 +104,7 @@ class _DebtsScreenState extends ConsumerState<DebtsScreen> {
             children: [
               for (final row in section.rows)
                 Tap(
-                  // The card of an employee comes with the timesheet stage.
-                  onTap: section.isContact ? () => context.go('/more/contacts/${row.id}') : null,
+                  onTap: () => context.go(section.isContact ? '/more/contacts/${row.id}' : '/more/employees/${row.id}'),
                   child: Container(
                     constraints: const BoxConstraints(minHeight: PaperSize.row),
                     padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
@@ -121,10 +120,8 @@ class _DebtsScreenState extends ConsumerState<DebtsScreen> {
                             if (row.amountMinor < 0) Text(section.advance, style: context.text.note.copyWith(color: colors.muted)),
                           ],
                         ),
-                        if (section.isContact) ...[
-                          const SizedBox(width: 8),
-                          Icon(LucideIcons.chevronRight, size: 18, color: colors.faint),
-                        ],
+                        const SizedBox(width: 8),
+                        Icon(LucideIcons.chevronRight, size: 18, color: colors.faint),
                       ],
                     ),
                   ),

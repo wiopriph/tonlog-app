@@ -20,6 +20,10 @@ class LocaleController extends Notifier<Locale> {
   Locale build() {
     ref.listen(accountProvider, (previous, next) {
       final profileLocale = next.value?.profile?.uiLocale;
+      // Only a new profile language moves the app: a reloaded account must not undo a choice made on this device.
+      if (profileLocale == previous?.value?.profile?.uiLocale) {
+        return;
+      }
       if (profileLocale != null && supportedLocaleCodes.contains(profileLocale) && profileLocale != state.languageCode) {
         state = Locale(profileLocale);
       }

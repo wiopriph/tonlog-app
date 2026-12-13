@@ -9,12 +9,16 @@ import 'logic/dates.dart';
 import 'logic/equipment.dart';
 import 'logic/expenses.dart';
 import 'logic/payments.dart';
+import 'logic/payroll.dart';
 import 'screens/auth/login_screen.dart';
 import 'screens/auth/reset_password_screen.dart';
 import 'screens/auth/signup_screen.dart';
 import 'screens/contacts/contact_card_screen.dart';
 import 'screens/contacts/contact_form_screen.dart';
 import 'screens/contacts/contacts_screen.dart';
+import 'screens/employees/employee_card_screen.dart';
+import 'screens/employees/employee_form_screen.dart';
+import 'screens/employees/employees_screen.dart';
 import 'screens/equipment/equipment_card_screen.dart';
 import 'screens/equipment/equipment_form_screen.dart';
 import 'screens/equipment/equipment_list_screen.dart';
@@ -27,6 +31,7 @@ import 'screens/money/debts_screen.dart';
 import 'screens/money/money_screen.dart';
 import 'screens/money/payment_form_screen.dart';
 import 'screens/more_screen.dart';
+import 'screens/payroll/timesheet_screen.dart';
 import 'screens/section_screens.dart';
 import 'screens/setup_screen.dart';
 import 'screens/shell.dart';
@@ -255,6 +260,36 @@ final routerProvider = Provider<GoRouter>((ref) {
                             // The card passes the contact it shows; without it there is nothing to edit.
                             redirect: (context, state) => state.extra is Contact ? null : '/more/contacts/${state.pathParameters['id']}',
                             builder: (context, state) => ContactFormScreen(contact: state.extra! as Contact),
+                          ),
+                        ],
+                      ),
+                    ],
+                  ),
+                  GoRoute(
+                    path: 'payroll',
+                    builder: (context, state) {
+                      final query = state.uri.queryParameters;
+                      return TimesheetScreen(
+                        week: isIsoDate(query['week']) ? query['week'] : null,
+                        employeeId: query['employee'],
+                        day: isIsoDate(query['day']) ? query['day'] : null,
+                      );
+                    },
+                  ),
+                  GoRoute(
+                    path: 'employees',
+                    builder: (context, state) => const EmployeesScreen(),
+                    routes: [
+                      GoRoute(path: 'new', parentNavigatorKey: _rootKey, builder: (context, state) => const EmployeeFormScreen()),
+                      GoRoute(
+                        path: ':id',
+                        builder: (context, state) => EmployeeCardScreen(employeeId: state.pathParameters['id']!),
+                        routes: [
+                          GoRoute(
+                            path: 'edit',
+                            parentNavigatorKey: _rootKey,
+                            redirect: (context, state) => state.extra is Employee ? null : '/more/employees/${state.pathParameters['id']}',
+                            builder: (context, state) => EmployeeFormScreen(employee: state.extra! as Employee),
                           ),
                         ],
                       ),

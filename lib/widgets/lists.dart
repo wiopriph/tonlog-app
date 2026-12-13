@@ -307,7 +307,7 @@ class WeekCell extends StatelessWidget {
       ],
     );
     return Tap(
-      onTap: state == CellState.future ? null : onTap,
+      onTap: onTap,
       label: label,
       radius: PaperSize.fieldRadius,
       child: Center(
