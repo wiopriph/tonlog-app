@@ -1,3 +1,4 @@
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -24,7 +25,18 @@ class TonlogApp extends ConsumerWidget {
       theme: buildPaperTheme(isThai: locale.languageCode == 'th'),
       builder: (context, child) {
         // The phone font size is respected up to a limit, so field rows do not break.
-        return MediaQuery.withClampedTextScaling(maxScaleFactor: PaperSize.maxTextScale, child: child!);
+        // Android: transparent system bars with dark icons, the page shows through like on iPhone.
+        return AnnotatedRegion<SystemUiOverlayStyle>(
+          value: const SystemUiOverlayStyle(
+            statusBarColor: Color(0x00000000),
+            statusBarIconBrightness: Brightness.dark,
+            statusBarBrightness: Brightness.light,
+            systemNavigationBarColor: Color(0x00000000),
+            systemNavigationBarIconBrightness: Brightness.dark,
+            systemNavigationBarContrastEnforced: false,
+          ),
+          child: MediaQuery.withClampedTextScaling(maxScaleFactor: PaperSize.maxTextScale, child: child!),
+        );
       },
     );
   }
