@@ -104,7 +104,7 @@ class _SignupScreenState extends ConsumerState<SignupScreen> {
     const privacyMark = '\u0002';
     final pattern = RegExp('[$termsMark$privacyMark]');
     final spans = <InlineSpan>[];
-    texts.authSignupAgreement(termsMark, privacyMark).splitMapJoin(
+    texts.authSignupAgreement(privacyMark, termsMark).splitMapJoin(
       pattern,
       onMatch: (match) {
         final isTerms = match.group(0) == termsMark;
@@ -183,6 +183,8 @@ class _SignupScreenState extends ConsumerState<SignupScreen> {
         const SizedBox(height: 16),
         PrimaryButton(label: texts.authSignupSignUp, onPressed: _submit, isLoading: _isSubmitting),
         const SizedBox(height: 12),
+        _agreement(context),
+        const SizedBox(height: 4),
         Wrap(
           alignment: WrapAlignment.center,
           crossAxisAlignment: WrapCrossAlignment.center,
@@ -191,8 +193,6 @@ class _SignupScreenState extends ConsumerState<SignupScreen> {
             LinkText(label: texts.authSignupSignIn, onTap: () => context.go('/auth/login')),
           ],
         ),
-        const SizedBox(height: 4),
-        _agreement(context),
       ],
     );
   }

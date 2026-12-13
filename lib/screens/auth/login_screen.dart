@@ -108,13 +108,13 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
         const SizedBox(height: 16),
         PrimaryButton(label: texts.authLoginSignIn, onPressed: _submit, isLoading: _isSubmitting),
         const SizedBox(height: 12),
-        LinkText(label: texts.authLoginForgotPassword, onTap: () => context.go('/auth/reset-password')),
+        LinkText(label: texts.authLoginForgotPassword, onTap: () => context.push('/auth/reset-password')),
         Wrap(
           alignment: WrapAlignment.center,
           crossAxisAlignment: WrapCrossAlignment.center,
           children: [
             Text(texts.authLoginNoAccount, style: context.text.label.copyWith(color: colors.muted)),
-            LinkText(label: texts.authLoginSignUp, onTap: () => context.go('/auth/signup')),
+            LinkText(label: texts.authLoginSignUp, onTap: () => context.push('/auth/signup')),
           ],
         ),
       ],
