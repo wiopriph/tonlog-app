@@ -35,8 +35,11 @@ class Company {
   final int currencyMinorUnit;
   final String timeZone;
 
-  /// The whole row: later stages read the start of tracking and the opening money from it.
+  /// The whole row: later stages read the opening money from it.
   final Map<String, dynamic> row;
+
+  /// Payments and debts are counted from this day; null until the owner sets it.
+  String? get trackingStartOn => row['tracking_start_on'] as String?;
 }
 
 class Membership {

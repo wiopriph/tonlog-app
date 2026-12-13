@@ -98,35 +98,14 @@ class _EquipmentCostsState extends ConsumerState<EquipmentCosts> {
     final fuelExpenses = _expenses.where((expense) => expense.category == fuelCategory);
     final fuelLiters = sumLiters(fuelExpenses);
     final cells = [
-      (texts.equipmentCostsExpenses, money.format(total)),
-      (texts.equipmentCostsPerWorkDay, _workDays > 0 ? money.format((total / _workDays).round()) : '-'),
-      (texts.equipmentCostsRepairsPart, money.format(sumExpenses(_expenses.where((expense) => expense.repairId != null)))),
-      (texts.equipmentCostsFuelPart, [money.format(sumExpenses(fuelExpenses)), if (fuelLiters > 0) formatLiters(texts, fuelLiters)].join(' · ')),
+      (label: texts.equipmentCostsExpenses, value: money.format(total)),
+      (label: texts.equipmentCostsPerWorkDay, value: _workDays > 0 ? money.format((total / _workDays).round()) : '-'),
+      (label: texts.equipmentCostsRepairsPart, value: money.format(sumExpenses(_expenses.where((expense) => expense.repairId != null)))),
+      (
+        label: texts.equipmentCostsFuelPart,
+        value: [money.format(sumExpenses(fuelExpenses)), if (fuelLiters > 0) formatLiters(texts, fuelLiters)].join(' · '),
+      ),
     ];
-
-    Widget cell((String, String) content) {
-      return Expanded(
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(content.$1, maxLines: 1, overflow: TextOverflow.ellipsis, style: context.text.note.copyWith(color: colors.muted)),
-              Text(content.$2, maxLines: 1, overflow: TextOverflow.ellipsis, style: context.text.numeric(context.text.listTitleStrong)),
-            ],
-          ),
-        ),
-      );
-    }
-
-    Widget pair(int first) {
-      return IntrinsicHeight(
-        child: Row(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [cell(cells[first]), Container(width: 1, color: colors.line), cell(cells[first + 1])],
-        ),
-      );
-    }
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -139,7 +118,7 @@ class _EquipmentCostsState extends ConsumerState<EquipmentCosts> {
             _loadPeriod();
           },
         ),
-        PaperBlock(children: [pair(0), pair(2)]),
+        NumberGrid(cells: cells),
         Padding(
           padding: const EdgeInsets.fromLTRB(4, 4, 4, 0),
           child: Wrap(

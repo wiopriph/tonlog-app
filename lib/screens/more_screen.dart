@@ -72,7 +72,8 @@ class MoreScreen extends ConsumerWidget {
                     if (link.section == 'guide') {
                       launchUrl(AppConfig.sitePage('/guide', context.localeCode), mode: LaunchMode.inAppBrowserView);
                     } else {
-                      context.go('/more/${link.section}');
+                      // Debts belong to the Money section, as in the web cabinet.
+                      context.go(link.section == 'debts' ? '/money/debts' : '/more/${link.section}');
                     }
                   },
                 ),

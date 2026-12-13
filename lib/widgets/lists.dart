@@ -460,3 +460,41 @@ class CardFields extends StatelessWidget {
     );
   }
 }
+
+/// Four numbers of a period in two rows of two: the name above, the value under it.
+class NumberGrid extends StatelessWidget {
+  const NumberGrid({super.key, required this.cells});
+
+  final List<({String label, String value})> cells;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = context.colors;
+    Widget cell(({String label, String value}) content) {
+      return Expanded(
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(content.label, maxLines: 1, overflow: TextOverflow.ellipsis, style: context.text.note.copyWith(color: colors.muted)),
+              Text(content.value, maxLines: 1, overflow: TextOverflow.ellipsis, style: context.text.numeric(context.text.listTitleStrong)),
+            ],
+          ),
+        ),
+      );
+    }
+
+    return PaperBlock(
+      children: [
+        for (var first = 0; first + 1 < cells.length; first += 2)
+          IntrinsicHeight(
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [cell(cells[first]), Container(width: 1, color: colors.line), cell(cells[first + 1])],
+            ),
+          ),
+      ],
+    );
+  }
+}

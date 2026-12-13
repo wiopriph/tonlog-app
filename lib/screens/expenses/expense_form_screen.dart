@@ -8,6 +8,7 @@ import '../../data/account.dart';
 import '../../data/attachments.dart';
 import '../../data/expenses.dart';
 import '../../data/money.dart';
+import '../../data/payments.dart';
 import '../../data/work.dart';
 import '../../l10n/l10n.dart';
 import '../../logic/attachments.dart';
@@ -16,8 +17,10 @@ import '../../logic/errors.dart';
 import '../../logic/expenses.dart';
 import '../../logic/formats.dart';
 import '../../logic/money.dart';
+import '../../logic/payments.dart';
 import '../../theme/paper.dart';
 import '../../widgets/paper.dart';
+import '../money/payment_list.dart';
 
 /// Opens an existing expense by its id: what is paid of a purchase on credit, then the form.
 class ExpenseEditScreen extends ConsumerStatefulWidget {
@@ -31,7 +34,7 @@ class ExpenseEditScreen extends ConsumerStatefulWidget {
 
 class _ExpenseEditScreenState extends ConsumerState<ExpenseEditScreen> {
   Expense? _expense;
-  List<ExpensePayment> _payments = const [];
+  List<Payment> _payments = const [];
   bool _hasLoaded = false;
   bool _hasFailed = false;
 
@@ -45,7 +48,7 @@ class _ExpenseEditScreenState extends ConsumerState<ExpenseEditScreen> {
     final data = ref.read(expensesDataProvider);
     try {
       final expense = await data.expense(widget.expenseId);
-      final payments = expense != null && !expense.isPaidNow ? await data.expensePayments(expense.id) : const <ExpensePayment>[];
+      final payments = expense != null && !expense.isPaidNow ? await ref.read(paymentsDataProvider).expensePayments(expense.id) : const <Payment>[];
       if (mounted) {
         setState(() {
           _expense = expense;
@@ -61,12 +64,23 @@ class _ExpenseEditScreenState extends ConsumerState<ExpenseEditScreen> {
     }
   }
 
+  // The payment form closes back here; the block then shows what is paid now.
+  Future<void> _openPayment(String location) async {
+    await context.push(location);
+    if (mounted) {
+      await _load();
+    }
+  }
+
   // A purchase on credit is paid by payments to its contact; payments to clarify do not count yet.
   Widget _creditBlock(Expense expense) {
     final texts = context.texts;
     final colors = context.colors;
     final money = moneyOf(context, ref);
-    final paidTotal = paidByExpense(_payments)[expense.id] ?? 0;
+    var paidTotal = 0;
+    for (final payment in _payments) {
+      paidTotal += payment.needsReview ? 0 : payment.amountMinor;
+    }
     final left = leftToPay(expense, {expense.id: paidTotal});
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -74,39 +88,38 @@ class _ExpenseEditScreenState extends ConsumerState<ExpenseEditScreen> {
         PaperBlock(
           padding: const EdgeInsets.all(12),
           children: [
-            Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
+            Row(
               children: [
-                Text(
-                  texts.expensesIdPaid(money.format(paidTotal), money.format(expense.amountMinor ?? 0)),
-                  style: context.text.numeric(context.text.note).copyWith(color: colors.muted),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        texts.expensesIdPaid(money.format(paidTotal), money.format(expense.amountMinor ?? 0)),
+                        style: context.text.numeric(context.text.note).copyWith(color: colors.muted),
+                      ),
+                      Text(
+                        left > 0 ? texts.expensesIdLeftToPay(money.format(left)) : texts.expensesIdPaidInFull,
+                        style: context.text.numeric(context.text.value).copyWith(fontWeight: FontWeight.w600, color: left > 0 ? colors.danger : colors.ink),
+                      ),
+                    ],
+                  ),
                 ),
-                Text(
-                  left > 0 ? texts.expensesIdLeftToPay(money.format(left)) : texts.expensesIdPaidInFull,
-                  style: context.text.numeric(context.text.value).copyWith(fontWeight: FontWeight.w600, color: left > 0 ? colors.danger : colors.ink),
-                ),
+                if (left > 0) ...[
+                  const SizedBox(width: 12),
+                  SmallButton(
+                    label: texts.expensesIdPay,
+                    icon: LucideIcons.arrowUpRight,
+                    onPressed: () => _openPayment('/money/new?direction=out&contact=${expense.contactId}&expense=${expense.id}'),
+                  ),
+                ],
               ],
             ),
           ],
         ),
         if (_payments.isNotEmpty) ...[
           const SizedBox(height: PaperSize.blockGap),
-          PaperBlock(
-            children: [
-              for (final payment in _payments)
-                RecordRow(
-                  title: texts.paymentsOut,
-                  subtitle: [
-                    formatWorkDate(context.localeCode, payment.paymentDate, hasDay: true, month: MonthStyle.short),
-                    payment.description,
-                    payment.reference,
-                  ].where((part) => part.isNotEmpty).join(' · '),
-                  value: '-${money.format(payment.amountMinor)}',
-                  stateText: payment.needsReview ? texts.commonNeedsReview : null,
-                  state: payment.needsReview ? RecordState.review : RecordState.plain,
-                ),
-            ],
-          ),
+          PaymentList(payments: _payments, isPartyHidden: true, onOpen: (payment) => _openPayment('/money/entry/${payment.id}')),
         ],
         const SizedBox(height: PaperSize.blockGap),
       ],

@@ -174,12 +174,6 @@ class ExpensesData {
     return paidByExpense(rows.map(ExpensePayment.fromRow));
   }
 
-  /// Manual payments of one purchase on credit, the newest first.
-  Future<List<ExpensePayment>> expensePayments(String expenseId) async {
-    final rows = await _client.from('payments').select().eq('expense_id', expenseId).eq('is_auto', false).order('payment_date', ascending: false);
-    return rows.map(ExpensePayment.fromRow).toList();
-  }
-
   /// How many files each expense has, to show the mark in the list.
   Future<Map<String, int>> attachmentCounts(Iterable<Expense> expenses) async {
     final ids = [for (final expense in expenses) expense.id];

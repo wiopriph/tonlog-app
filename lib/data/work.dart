@@ -9,7 +9,7 @@ import 'changes.dart';
 
 /// An order as the work form needs it: the name, the place and whether it is still active.
 class OrderOption {
-  const OrderOption({required this.id, required this.title, required this.place, required this.isActive});
+  const OrderOption({required this.id, required this.title, required this.place, required this.isActive, this.contactId});
 
   factory OrderOption.fromRow(Map<String, dynamic> row) {
     return OrderOption(
@@ -17,6 +17,7 @@ class OrderOption {
       title: row['title'] as String? ?? '',
       place: row['place'] as String? ?? '',
       isActive: row['status'] == 'active',
+      contactId: row['contact_id'] as String?,
     );
   }
 
@@ -24,6 +25,7 @@ class OrderOption {
   final String title;
   final String place;
   final bool isActive;
+  final String? contactId;
 }
 
 typedef RepeatResult = ({int copied, String? sourceDate});

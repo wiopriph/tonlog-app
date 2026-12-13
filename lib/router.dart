@@ -8,9 +8,13 @@ import 'data/version.dart';
 import 'logic/dates.dart';
 import 'logic/equipment.dart';
 import 'logic/expenses.dart';
+import 'logic/payments.dart';
 import 'screens/auth/login_screen.dart';
 import 'screens/auth/reset_password_screen.dart';
 import 'screens/auth/signup_screen.dart';
+import 'screens/contacts/contact_card_screen.dart';
+import 'screens/contacts/contact_form_screen.dart';
+import 'screens/contacts/contacts_screen.dart';
 import 'screens/equipment/equipment_card_screen.dart';
 import 'screens/equipment/equipment_form_screen.dart';
 import 'screens/equipment/equipment_list_screen.dart';
@@ -19,6 +23,9 @@ import 'screens/expenses/expenses_screen.dart';
 import 'screens/repairs/repair_card_screen.dart';
 import 'screens/repairs/repair_form_screen.dart';
 import 'screens/repairs/repairs_screen.dart';
+import 'screens/money/debts_screen.dart';
+import 'screens/money/money_screen.dart';
+import 'screens/money/payment_form_screen.dart';
 import 'screens/more_screen.dart';
 import 'screens/section_screens.dart';
 import 'screens/setup_screen.dart';
@@ -169,7 +176,44 @@ final routerProvider = Provider<GoRouter>((ref) {
               ),
             ],
           ),
-          StatefulShellBranch(routes: [GoRoute(path: '/money', builder: (context, state) => const MoneyScreen())]),
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: '/money',
+                builder: (context, state) => const MoneyScreen(),
+                routes: [
+                  GoRoute(
+                    path: 'new',
+                    parentNavigatorKey: _rootKey,
+                    builder: (context, state) {
+                      final query = state.uri.queryParameters;
+                      final amountMinor = int.tryParse(query['amount'] ?? '');
+                      return PaymentFormScreen(
+                        initialDirection: query['direction'] == paymentOut ? paymentOut : paymentIn,
+                        initialContactId: query['contact'],
+                        initialExpenseId: query['expense'],
+                        initialEmployeeId: query['employee'],
+                        initialOrderId: query['order'],
+                        initialAmountMinor: amountMinor != null && amountMinor > 0 ? amountMinor : null,
+                      );
+                    },
+                  ),
+                  GoRoute(
+                    path: 'entry/:id',
+                    parentNavigatorKey: _rootKey,
+                    builder: (context, state) => PaymentEditScreen(paymentId: state.pathParameters['id']!),
+                  ),
+                  GoRoute(
+                    path: 'debts',
+                    builder: (context, state) {
+                      final onDate = state.uri.queryParameters['on'];
+                      return DebtsScreen(onDate: isIsoDate(onDate) ? onDate : null);
+                    },
+                  ),
+                ],
+              ),
+            ],
+          ),
           StatefulShellBranch(
             routes: [
               GoRoute(
@@ -191,6 +235,26 @@ final routerProvider = Provider<GoRouter>((ref) {
                             // The card passes the machine it shows; without it there is nothing to edit.
                             redirect: (context, state) => state.extra is Equipment ? null : '/more/equipment/${state.pathParameters['id']}',
                             builder: (context, state) => EquipmentFormScreen(machine: state.extra! as Equipment),
+                          ),
+                        ],
+                      ),
+                    ],
+                  ),
+                  GoRoute(
+                    path: 'contacts',
+                    builder: (context, state) => const ContactsScreen(),
+                    routes: [
+                      GoRoute(path: 'new', parentNavigatorKey: _rootKey, builder: (context, state) => const ContactFormScreen()),
+                      GoRoute(
+                        path: ':id',
+                        builder: (context, state) => ContactCardScreen(contactId: state.pathParameters['id']!),
+                        routes: [
+                          GoRoute(
+                            path: 'edit',
+                            parentNavigatorKey: _rootKey,
+                            // The card passes the contact it shows; without it there is nothing to edit.
+                            redirect: (context, state) => state.extra is Contact ? null : '/more/contacts/${state.pathParameters['id']}',
+                            builder: (context, state) => ContactFormScreen(contact: state.extra! as Contact),
                           ),
                         ],
                       ),

@@ -5,13 +5,28 @@ const expenseCategories = ['fuel', 'parts', 'repair_service', 'maintenance', 'tr
 const fuelCategory = 'fuel';
 
 class Contact {
-  const Contact({required this.id, required this.name, this.contactName = '', this.archivedAt});
+  const Contact({
+    required this.id,
+    required this.name,
+    this.contactName = '',
+    this.phone = '',
+    this.notes = '',
+    this.openingReceivableMinor = 0,
+    this.openingPayableMinor = 0,
+    this.openingNote = '',
+    this.archivedAt,
+  });
 
   factory Contact.fromRow(Map<String, dynamic> row) {
     return Contact(
       id: row['id'] as String,
       name: row['name'] as String? ?? '',
       contactName: row['contact_name'] as String? ?? '',
+      phone: row['phone'] as String? ?? '',
+      notes: row['notes'] as String? ?? '',
+      openingReceivableMinor: (row['opening_receivable_minor'] as num?)?.toInt() ?? 0,
+      openingPayableMinor: (row['opening_payable_minor'] as num?)?.toInt() ?? 0,
+      openingNote: row['opening_note'] as String? ?? '',
       archivedAt: row['archived_at'] as String?,
     );
   }
@@ -19,6 +34,13 @@ class Contact {
   final String id;
   final String name;
   final String contactName;
+  final String phone;
+  final String notes;
+
+  /// What the contact owed us and we owed the contact on the day tracking started; negative is an advance.
+  final int openingReceivableMinor;
+  final int openingPayableMinor;
+  final String openingNote;
   final String? archivedAt;
 
   bool get isArchived => archivedAt != null;
