@@ -16,16 +16,18 @@ import '../repairs/repair_list.dart';
 
 /// Machine card: costs and work days of the chosen period, and every repair of the machine.
 class EquipmentCosts extends ConsumerStatefulWidget {
-  const EquipmentCosts({super.key, required this.machine});
+  const EquipmentCosts({super.key, required this.machine, this.initialMode = PeriodMode.week, this.initialAnchor});
 
   final Equipment machine;
+  final PeriodMode initialMode;
+  final String? initialAnchor;
 
   @override
   ConsumerState<EquipmentCosts> createState() => _EquipmentCostsState();
 }
 
 class _EquipmentCostsState extends ConsumerState<EquipmentCosts> {
-  late Period _period = Period(mode: PeriodMode.week, today: companyToday(ref));
+  late Period _period = Period(mode: widget.initialMode, today: companyToday(ref), anchor: widget.initialAnchor);
   List<Expense> _expenses = const [];
   int _workDays = 0;
   List<Repair> _repairs = const [];

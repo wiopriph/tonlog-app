@@ -10,6 +10,7 @@ import 'logic/equipment.dart';
 import 'logic/expenses.dart';
 import 'logic/payments.dart';
 import 'logic/payroll.dart';
+import 'logic/period.dart';
 import 'screens/auth/login_screen.dart';
 import 'screens/auth/reset_password_screen.dart';
 import 'screens/auth/signup_screen.dart';
@@ -33,12 +34,12 @@ import 'screens/repairs/repairs_screen.dart';
 import 'screens/money/debts_screen.dart';
 import 'screens/money/money_screen.dart';
 import 'screens/money/payment_form_screen.dart';
+import 'screens/home/home_screen.dart';
 import 'screens/more_screen.dart';
 import 'screens/orders/order_card_screen.dart';
 import 'screens/orders/order_form_screen.dart';
 import 'screens/orders/orders_screen.dart';
 import 'screens/payroll/timesheet_screen.dart';
-import 'screens/section_screens.dart';
 import 'screens/setup_screen.dart';
 import 'screens/shell.dart';
 import 'screens/showcase_screen.dart';
@@ -238,7 +239,14 @@ final routerProvider = Provider<GoRouter>((ref) {
                       GoRoute(path: 'new', parentNavigatorKey: _rootKey, builder: (context, state) => const EquipmentFormScreen()),
                       GoRoute(
                         path: ':id',
-                        builder: (context, state) => EquipmentCardScreen(machineId: state.pathParameters['id']!),
+                        builder: (context, state) {
+                          final query = state.uri.queryParameters;
+                          return EquipmentCardScreen(
+                            machineId: state.pathParameters['id']!,
+                            initialMode: query['period'] == PeriodMode.month.name ? PeriodMode.month : PeriodMode.week,
+                            initialAnchor: isIsoDate(query['from']) ? query['from'] : null,
+                          );
+                        },
                         routes: [
                           GoRoute(
                             path: 'edit',

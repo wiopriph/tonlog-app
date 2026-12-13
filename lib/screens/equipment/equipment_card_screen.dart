@@ -7,6 +7,7 @@ import '../../data/changes.dart';
 import '../../data/work.dart';
 import '../../l10n/l10n.dart';
 import '../../logic/equipment.dart';
+import '../../logic/period.dart';
 import '../../logic/formats.dart';
 import '../../theme/paper.dart';
 import '../../widgets/paper.dart';
@@ -15,9 +16,13 @@ import 'equipment_costs.dart';
 
 /// The card of a machine for reading: its fields and recent work. The fields are changed on the form screen.
 class EquipmentCardScreen extends ConsumerStatefulWidget {
-  const EquipmentCardScreen({super.key, required this.machineId});
+  const EquipmentCardScreen({super.key, required this.machineId, this.initialMode = PeriodMode.week, this.initialAnchor});
 
   final String machineId;
+
+  /// The period the home screen was showing when the machine was opened from it.
+  final PeriodMode initialMode;
+  final String? initialAnchor;
 
   @override
   ConsumerState<EquipmentCardScreen> createState() => _EquipmentCardScreenState();
@@ -128,7 +133,7 @@ class _EquipmentCardScreenState extends ConsumerState<EquipmentCardScreen> {
           ],
           onFill: _edit,
         ),
-        EquipmentCosts(machine: machine),
+        EquipmentCosts(machine: machine, initialMode: widget.initialMode, initialAnchor: widget.initialAnchor),
         SectionHead(title: texts.equipmentIdRecentWork, onAdd: machine.isArchived ? null : () => _openWork('/work/new?equipment=${machine.id}')),
         if (_recentEntries.isNotEmpty)
           WorkEntryList(entries: _recentEntries, isDateShown: true, onOpen: (entry) => _openWork('/work/entry/${entry.id}'))

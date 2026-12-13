@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../data/account.dart';
 import '../../data/changes.dart';
+import '../../data/dashboard.dart';
 import '../../data/work.dart';
 import '../../l10n/l10n.dart';
 import '../../logic/dates.dart';
@@ -51,7 +52,17 @@ class _WorkScreenState extends ConsumerState<WorkScreen> {
   @override
   void initState() {
     super.initState();
+    _weekMonday = _takeWeekRequest();
     _load();
+  }
+
+  // The home screen asks for a week before this tab is opened or while it is already built.
+  String? _takeWeekRequest() {
+    final monday = ref.read(workWeekRequestProvider);
+    if (monday != null) {
+      Future.microtask(() => ref.read(workWeekRequestProvider.notifier).clear());
+    }
+    return monday;
   }
 
   Future<void> _load() async {
@@ -448,6 +459,12 @@ class _WorkScreenState extends ConsumerState<WorkScreen> {
     final texts = context.texts;
     ref.watch(accountProvider);
     ref.listen(dataChangesProvider, (_, _) => _load());
+    ref.listen(workWeekRequestProvider, (_, monday) {
+      if (monday != null) {
+        ref.read(workWeekRequestProvider.notifier).clear();
+        _show(weekMonday: monday);
+      }
+    });
     final hasRows = weekMachines(_machines, _entries).isNotEmpty;
     return Scaffold(
       backgroundColor: Colors.transparent,
